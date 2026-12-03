@@ -1,26 +1,26 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://dlg24vtqg62vi"]
 
-[ext_resource type="Script" path="res://diego/screen_0_lobby.gd" id="1_lobby"]
+[ext_resource type="Script" uid="uid://dd6artuxlmwd3" path="res://diego/screen_0_lobby.gd" id="1_lobby"]
 [ext_resource type="TileSet" path="res://shared/assets/tileset.tres" id="2_tileset"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
 size = Vector2(24, 16)
 
-[node name="Screen0Lobby" type="Node2D"]
+[node name="Screen0Lobby" type="Node2D" unique_id=1435357190]
 script = ExtResource("1_lobby")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="."]
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=575480717]
 tile_set = ExtResource("2_tileset")
 
-[node name="SpawnPoint" type="Marker2D" parent="."]
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=334418280]
 position = Vector2(128, 208)
 
-[node name="ExitArea" type="Area2D" parent="."]
+[node name="ExitArea" type="Area2D" parent="." unique_id=1948613470]
 position = Vector2(128, 24)
 collision_layer = 4
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea" unique_id=1788919229]
 shape = SubResource("RectangleShape2D_exit")
 
-[node name="Objects" type="Node2D" parent="."]
+[node name="Objects" type="Node2D" parent="." unique_id=1527794907]
