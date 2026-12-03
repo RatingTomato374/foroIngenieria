@@ -1,0 +1,94 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://sebastian/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" path="res://shared/assets/sprites/hud_heart.png" id="2_heart"]
+[ext_resource type="Texture2D" path="res://shared/assets/sprites/coin.png" id="3_coin"]
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 256.0
+offset_bottom = 16.0
+script = ExtResource("1_hud")
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.054902, 0.0470588, 0.0901961, 1)
+
+[node name="BottomBorder" type="ColorRect" parent="."]
+layout_mode = 0
+offset_top = 15.0
+offset_right = 256.0
+offset_bottom = 16.0
+color = Color(0.721569, 0.45098, 0.0784314, 1)
+
+[node name="Bar" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 1.0
+offset_right = 252.0
+offset_bottom = 15.0
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Left" type="HBoxContainer" parent="Bar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Heart1" type="TextureRect" parent="Bar/Left"]
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+texture = ExtResource("2_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="Bar/Left"]
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+texture = ExtResource("2_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart3" type="TextureRect" parent="Bar/Left"]
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+texture = ExtResource("2_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Center" type="HBoxContainer" parent="Bar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="Bar/Center"]
+custom_minimum_size = Vector2(11, 11)
+layout_mode = 2
+texture = ExtResource("3_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinsLabel" type="Label" parent="Bar/Center"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.772549, 0.258824, 1)
+theme_override_font_sizes/font_size = 8
+text = "00"
+
+[node name="ScreenLabel" type="Label" parent="Bar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.172549, 0.768627, 0.721569, 1)
+theme_override_font_sizes/font_size = 8
+text = "1/3"
+
+[node name="TimeLabel" type="Label" parent="Bar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.956863, 0.823529, 1)
+theme_override_font_sizes/font_size = 8
+text = "03:00"
+horizontal_alignment = 2

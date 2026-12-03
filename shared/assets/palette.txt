@@ -1,0 +1,19 @@
+# Paleta oficial "Aurelia 16" — 16 colores exactos (cumple límite <= 64 colores)
+# Formato: HEX  — Uso principal
+
+#0E0C17  — Contorno oscuro / vacío / sombra profunda
+#241D35  — Piedra oscura / fondo UI / fosa
+#463A59  — Piedra media / ladrillo templo
+#7B6D8D  — Piedra clara / acero / bordes
+#6B3E26  — Madera oscura / sombrero / cuero
+#A66332  — Madera puente / bronce / sombra arena
+#D99B52  — Arena media / arenisca templo
+#F2CE85  — Arena clara / luz antorcha
+#FFF4D2  — Blanco hueso / texto / brillo máximo
+#B87314  — Oro oscuro / cofre sombra
+#F5C542  — Oro brillante / monedas / detalles reliquia
+#165A66  — Turquesa oscuro / runa sombra / agua
+#2CC4B8  — Turquesa brillante / magia Aurelia / barrera
+#8F1D2C  — Rojo oscuro / rubí sombra / corazón sombra
+#E63946  — Rojo brillante / Corazón de Aurelia / HUD corazones
+#52B788  — Verde esmeralda / interruptor activo / detalles guardián
