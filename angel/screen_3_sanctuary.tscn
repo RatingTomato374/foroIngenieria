@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b5esx4qjuq0ft" path="res://angel/screen_3_sanctuary.gd" id="1_sanctuary"]
 [ext_resource type="Texture2D" uid="uid://bsat1k6qeevoq" path="res://angel/fondo_escena_3.jpg" id="2_pirse"]
-[ext_resource type="TileSet" uid="uid://cva6uq7567ubq" path="res://shared/assets/tileset.tres" id="2_tileset"]
+[ext_resource type="TileSet" uid="uid://500b617v2j4u" path="res://shared/assets/tileset.tres" id="2_tileset"]
 [ext_resource type="PackedScene" path="res://angel/switch.tscn" id="3_switch"]
 [ext_resource type="PackedScene" path="res://angel/spikes.tscn" id="4_spikes"]
 [ext_resource type="PackedScene" path="res://angel/heart_relic.tscn" id="5_relic"]
@@ -14,67 +14,86 @@ size = Vector2(64, 12)
 script = ExtResource("1_sanctuary")
 
 [node name="fondo" type="Sprite2D" parent="." unique_id=245449160]
-visible = false
 position = Vector2(126.50001, 120.50001)
 scale = Vector2(0.2125, 0.2622768)
 texture = ExtResource("2_pirse")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=938545582]
 position = Vector2(0, 3)
-tile_map_data = PackedByteArray("AAAFAAEAAAAAAAEAAAAFAAIAAAAAAAEAAAAFAAMAAAAAAAEAAAAFAAQAAAAAAAEAAAAFAAUAAAAAAAEAAAAFAAYAAAAAAAEAAAAKAAEAAAAAAAEAAAAKAAIAAAAAAAEAAAAKAAMAAAAAAAEAAAAKAAQAAAAAAAEAAAAKAAUAAAAAAAEAAAAKAAYAAAAAAAEAAAAFAAAAAAAAAAEAAAAGAAAAAAAAAAEAAAAHAAAAAAAAAAEAAAAIAAAAAAAAAAEAAAAJAAAAAAAAAAEAAAAKAAAAAAAAAAEAAAAFAAkAAAAAAAEAAAAFAAoAAAAAAAEAAAAFAAsAAAAAAAEAAAAFAAwAAAAAAAEAAAAFAA0AAAAAAAEAAAAFAA4AAAAAAAEAAAAKAAkAAAAAAAEAAAAKAAoAAAAAAAEAAAAKAAsAAAAAAAEAAAAKAAwAAAAAAAEAAAAKAA0AAAAAAAEAAAAKAA4AAAAAAAEAAAAAAP//AAAAAAEAAAABAP//AAAAAAEAAAACAP//AAAAAAEAAAADAP//AAAAAAEAAAAEAP//AAAAAAEAAAAFAP//AAAAAAEAAAAGAP//AAAAAAEAAAAHAP//AAAAAAEAAAAIAP//AAAAAAEAAAAJAP//AAAAAAEAAAAKAP//AAAAAAEAAAALAP//AAAAAAEAAAAMAP//AAAAAAEAAAANAP//AAAAAAEAAAAOAP//AAAAAAEAAAAPAP//AAAAAAEAAAAQAP//AAAAAAEAAAAQAAAAAAAAAAEAAAAQAAEAAAAAAAEAAAAQAAIAAAAAAAEAAAAQAAMAAAAAAAEAAAAQAAQAAAAAAAEAAAAQAAUAAAAAAAEAAAAQAAYAAAAAAAEAAAAQAAcAAAAAAAEAAAAQAAgAAAAAAAEAAAAQAAkAAAAAAAEAAAAQAAoAAAAAAAEAAAAQAAsAAAAAAAEAAAAQAAwAAAAAAAEAAAAQAA0AAAAAAAEAAAAQAA4AAAAAAAEAAAAQAA8AAAAAAAEAAAD//w8AAAAAAAEAAAAAAA8AAAAAAAEAAAABAA8AAAAAAAEAAAACAA8AAAAAAAEAAAADAA8AAAAAAAEAAAAEAA8AAAAAAAEAAAAFAA8AAAAAAAEAAAAGAA8AAAAAAAEAAAAHAA8AAAAAAAEAAAAIAA8AAAAAAAEAAAAJAA8AAAAAAAEAAAAKAA8AAAAAAAEAAAALAA8AAAAAAAEAAAAMAA8AAAAAAAEAAAANAA8AAAAAAAEAAAAOAA8AAAAAAAEAAAAPAA8AAAAAAAEAAAD/////AAAAAAEAAAD//wAAAAAAAAEAAAD//wEAAAAAAAEAAAD//wIAAAAAAAEAAAD//wMAAAAAAAEAAAD//wQAAAAAAAEAAAD//wUAAAAAAAEAAAD//wYAAAAAAAEAAAD//wcAAAAAAAEAAAD//wgAAAAAAAEAAAD//wkAAAAAAAEAAAD//woAAAAAAAEAAAD//wsAAAAAAAEAAAD//wwAAAAAAAEAAAD//w0AAAAAAAEAAAD//w4AAAAAAAEAAAAAAAsAAAACAAEAAAABAAsAAAACAAEAAAACAAsAAAACAAEAAAADAAsAAAACAAEAAAALAAYAAAACAAEAAAAMAAYAAAACAAEAAAAMAAcAAAACAAEAAAAMAAgAAAACAAEAAAAMAAkAAAACAAEAAAAMAAoAAAACAAEAAAAMAAsAAAACAAEAAAAMAAwAAAACAAEAAAAMAA0AAAACAAEAAAABAAEAAAACAAEAAAABAAIAAAACAAEAAAABAAMAAAACAAEAAAABAAQAAAACAAEAAAABAAUAAAACAAEAAAABAAYAAAACAAEAAAABAAcAAAACAAEAAAABAAgAAAACAAEAAAABAAkAAAACAAEAAAACAAEAAAACAAEAAAADAAEAAAACAAEAAAADAAIAAAACAAEAAAADAAMAAAACAAEAAAADAAQAAAACAAEAAAADAAUAAAACAAEAAAADAAYAAAACAAEAAAADAAcAAAACAAEAAAADAAgAAAACAAEAAAADAAkAAAACAAEAAAAEAAkAAAACAAEAAAA=")
+tile_map_data = PackedByteArray("AAAFAAEAAAAAAAEAAAAFAAIAAAAAAAEAAAAFAAMAAAAAAAEAAAAFAAQAAAAAAAEAAAAFAAUAAAAAAAEAAAAFAAYAAAAAAAEAAAAKAAEAAAAAAAEAAAAKAAIAAAAAAAEAAAAKAAMAAAAAAAEAAAAKAAQAAAAAAAEAAAAKAAUAAAAAAAEAAAAKAAYAAAAAAAEAAAAFAAAAAAAAAAEAAAAGAAAAAAAAAAEAAAAHAAAAAAAAAAEAAAAIAAAAAAAAAAEAAAAJAAAAAAAAAAEAAAAKAAAAAAAAAAEAAAAFAAkAAAAAAAEAAAAFAAoAAAAAAAEAAAAFAAsAAAAAAAEAAAAFAAwAAAAAAAEAAAAFAA0AAAAAAAEAAAAFAA4AAAAAAAEAAAAKAAkAAAAAAAEAAAAKAAoAAAAAAAEAAAAKAAsAAAAAAAEAAAAKAAwAAAAAAAEAAAAKAA0AAAAAAAEAAAAKAA4AAAAAAAEAAAAQAAAAAAAAAAEAAAAQAAEAAAAAAAEAAAAQAAIAAAAAAAEAAAAQAAMAAAAAAAEAAAAQAAQAAAAAAAEAAAAQAAUAAAAAAAEAAAAQAAYAAAAAAAEAAAAQAAcAAAAAAAEAAAAQAAgAAAAAAAEAAAAQAAkAAAAAAAEAAAAQAAoAAAAAAAEAAAAQAAsAAAAAAAEAAAAQAAwAAAAAAAEAAAAQAA0AAAAAAAEAAAAQAA4AAAAAAAEAAAAQAA8AAAAAAAEAAAD//w8AAAAAAAEAAAAAAA8AAAAAAAEAAAABAA8AAAAAAAEAAAACAA8AAAAAAAEAAAADAA8AAAAAAAEAAAAEAA8AAAAAAAEAAAAFAA8AAAAAAAEAAAAGAA8AAAAAAAEAAAAHAA8AAAAAAAEAAAAIAA8AAAAAAAEAAAAJAA8AAAAAAAEAAAAKAA8AAAAAAAEAAAALAA8AAAAAAAEAAAAMAA8AAAAAAAEAAAANAA8AAAAAAAEAAAAOAA8AAAAAAAEAAAAPAA8AAAAAAAEAAAD//wAAAAAAAAEAAAD//wEAAAAAAAEAAAD//wIAAAAAAAEAAAD//wMAAAAAAAEAAAD//wQAAAAAAAEAAAD//wUAAAAAAAEAAAD//wYAAAAAAAEAAAD//wcAAAAAAAEAAAD//wgAAAAAAAEAAAD//wkAAAAAAAEAAAD//woAAAAAAAEAAAD//wsAAAAAAAEAAAD//wwAAAAAAAEAAAD//w0AAAAAAAEAAAD//w4AAAAAAAEAAAAAAAsAAAACAAEAAAABAAsAAAACAAEAAAACAAsAAAACAAEAAAADAAsAAAACAAEAAAALAAYAAAACAAEAAAAMAAYAAAACAAEAAAAMAAcAAAACAAEAAAAMAAgAAAACAAEAAAAMAAkAAAACAAEAAAAMAAoAAAACAAEAAAAMAAsAAAACAAEAAAAMAAwAAAACAAEAAAAMAA0AAAACAAEAAAABAAIAAAACAAEAAAABAAMAAAACAAEAAAABAAQAAAACAAEAAAABAAUAAAACAAEAAAABAAYAAAACAAEAAAABAAcAAAACAAEAAAABAAgAAAACAAEAAAABAAkAAAACAAEAAAADAAIAAAACAAEAAAADAAMAAAACAAEAAAADAAQAAAACAAEAAAADAAUAAAACAAEAAAADAAYAAAACAAEAAAADAAcAAAACAAEAAAADAAgAAAACAAEAAAADAAkAAAACAAEAAAAEAAkAAAACAAEAAAAAAAAAAAAAAAEAAAABAAAAAAAAAAEAAAACAAAAAAAAAAEAAAADAAAAAAAAAAEAAAAEAAAAAAAAAAEAAAALAAAAAAAAAAEAAAAMAAAAAAAAAAEAAAANAAAAAAAAAAEAAAAOAAAAAAAAAAEAAAAPAAAAAAAAAAEAAAACAAIAAAACAAEAAAACAAMAAAABAAEAAAACAAQAAAABAAEAAAACAAUAAAABAAEAAAACAAYAAAABAAEAAAACAAcAAAABAAEAAAACAAgAAAABAAEAAAACAAkAAAABAAEAAAALAAEAAAABAAEAAAALAAIAAAABAAEAAAALAAMAAAABAAEAAAALAAQAAAABAAEAAAALAAUAAAABAAEAAAACAA4AAAABAAEAAAADAA4AAAABAAEAAAAEAA4AAAABAAEAAAAPAAsAAAABAAEAAAAPAAwAAAABAAEAAAAPAA0AAAABAAEAAAAPAA4AAAABAAEAAAA=")
 tile_set = ExtResource("2_tileset")
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=791056471]
-visible = false
 position = Vector2(128, 216)
 
 [node name="Switch1" parent="." unique_id=1812117564 instance=ExtResource("3_switch")]
-visible = false
 position = Vector2(9, 230)
 
 [node name="Switch2" parent="." unique_id=193311794 instance=ExtResource("3_switch")]
-visible = false
-position = Vector2(246, 8)
+position = Vector2(246, 33)
 
 [node name="Spikes1" parent="." unique_id=1306213448 instance=ExtResource("4_spikes")]
-visible = false
 position = Vector2(96, 128)
 
+[node name="Spikes1" parent="Spikes1" unique_id=1808096822 instance=ExtResource("4_spikes")]
+position = Vector2(131, -93)
+
+[node name="Spikes1" parent="Spikes1/Spikes1" unique_id=612243388 instance=ExtResource("4_spikes")]
+position = Vector2(15, 16)
+
 [node name="Spikes2" parent="." unique_id=1315117000 instance=ExtResource("4_spikes")]
-visible = false
-position = Vector2(160, 128)
+position = Vector2(167, 140)
 
 [node name="Spikes2" parent="Spikes2" unique_id=793972740 instance=ExtResource("4_spikes")]
-visible = false
-position = Vector2(-88, -117)
+position = Vector2(-160, -111)
 
-[node name="Spikes2" parent="Spikes2/Spikes2" unique_id=82922962 instance=ExtResource("4_spikes")]
-visible = false
-position = Vector2(-65, -2)
+[node name="Spikes3" parent="Spikes2" unique_id=865743897 instance=ExtResource("4_spikes")]
+position = Vector2(167, 140)
 
-[node name="Spikes2" parent="Spikes2/Spikes2/Spikes2" unique_id=830527308 instance=ExtResource("4_spikes")]
-visible = false
-position = Vector2(2, 159)
+[node name="Spikes2" parent="Spikes2/Spikes3" unique_id=742160318 instance=ExtResource("4_spikes")]
+position = Vector2(-263, -250)
 
-[node name="Spikes2" parent="Spikes2/Spikes2/Spikes2/Spikes2" unique_id=656873843 instance=ExtResource("4_spikes")]
-visible = false
-position = Vector2(176, 63)
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2" unique_id=1111136107 instance=ExtResource("4_spikes")]
+position = Vector2(167, 140)
 
-[node name="Spikes2" parent="Spikes2/Spikes2/Spikes2/Spikes2/Spikes2" unique_id=1949693908 instance=ExtResource("4_spikes")]
-visible = false
-position = Vector2(37, -40)
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2" unique_id=472778211 instance=ExtResource("4_spikes")]
+position = Vector2(-228, 3)
 
-[node name="Spikes2" parent="Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2" unique_id=1373836032 instance=ExtResource("4_spikes")]
-visible = false
-position = Vector2(14, -51)
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2/Spikes2" unique_id=45665852 instance=ExtResource("4_spikes")]
+position = Vector2(167, 140)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2/Spikes2/Spikes2" unique_id=919040867 instance=ExtResource("4_spikes")]
+position = Vector2(-104, -140)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2" unique_id=734925333 instance=ExtResource("4_spikes")]
+position = Vector2(167, 140)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2" unique_id=82973157 instance=ExtResource("4_spikes")]
+position = Vector2(-22, -160)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2" unique_id=1225628400 instance=ExtResource("4_spikes")]
+position = Vector2(167, 140)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2" unique_id=2849090 instance=ExtResource("4_spikes")]
+position = Vector2(-168, -112)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2" unique_id=1910174650 instance=ExtResource("4_spikes")]
+position = Vector2(167, 140)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2" unique_id=1627786214 instance=ExtResource("4_spikes")]
+position = Vector2(-149, -184)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2" unique_id=590833289 instance=ExtResource("4_spikes")]
+position = Vector2(167, 140)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2" unique_id=1854424351 instance=ExtResource("4_spikes")]
+position = Vector2(-220, -49)
 
 [node name="Barrier" type="StaticBody2D" parent="." unique_id=1280478266]
-visible = false
 position = Vector2(128, 72)
 collision_mask = 0
 
 [node name="Visual" type="ColorRect" parent="Barrier" unique_id=1845343714]
-visible = false
 offset_left = -32.0
 offset_top = -29.0
 offset_right = 32.0
@@ -82,10 +101,14 @@ offset_bottom = -17.0
 color = Color(0.172549, 0.768627, 0.721569, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Barrier" unique_id=964971454]
-visible = false
 position = Vector2(0, -23)
 shape = SubResource("RectangleShape2D_barrier")
 
 [node name="HeartRelic" parent="." unique_id=743474802 instance=ExtResource("5_relic")]
-visible = false
 position = Vector2(129, 30)
+
+[node name="Spikes3" parent="." unique_id=1378829746 instance=ExtResource("4_spikes")]
+position = Vector2(167, 140)
+
+[node name="Spikes2" parent="Spikes3" unique_id=1643079485 instance=ExtResource("4_spikes")]
+position = Vector2(-160, -111)
