@@ -2,6 +2,43 @@
 
 [ext_resource type="Script" uid="uid://dsnawlvyyoygi" path="res://sebastian/title_screen.gd" id="1_title"]
 [ext_resource type="Texture2D" uid="uid://c7cx75bq17dbh" path="res://shared/assets/sprites/heart_relic.png" id="2_heart"]
+[ext_resource type="Texture2D" uid="uid://bs3j5imdgwxyd" path="res://angel/fondo_negro.png" id="3_w80hv"]
+
+[sub_resource type="Animation" id="Animation_nyyog"]
+resource_name = "Fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_j2pcb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_erexr"]
+_data = {
+&"Fade_out": SubResource("Animation_nyyog"),
+&"RESET": SubResource("Animation_j2pcb")
+}
 
 [node name="TitleScreen" type="Control" unique_id=1204356920]
 layout_mode = 3
@@ -76,19 +113,19 @@ Supera trampas y acertijos antes de que el tiempo se agote."
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="Buttons" type="HBoxContainer" parent="CenterBox"]
+[node name="Buttons" type="HBoxContainer" parent="CenterBox" unique_id=2135250136]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="PlayButton" type="Button" parent="CenterBox/Buttons"]
+[node name="PlayButton" type="Button" parent="CenterBox/Buttons" unique_id=1759884273]
 custom_minimum_size = Vector2(78, 22)
 layout_mode = 2
 theme_override_font_sizes/font_size = 8
 text = "JUGAR"
 
-[node name="QuitButton" type="Button" parent="CenterBox/Buttons"]
+[node name="QuitButton" type="Button" parent="CenterBox/Buttons" unique_id=124783524]
 custom_minimum_size = Vector2(78, 22)
 layout_mode = 2
 theme_override_font_sizes/font_size = 8
@@ -100,3 +137,12 @@ theme_override_colors/font_color = Color(0.65882355, 0.6431373, 0.7529412, 1)
 theme_override_font_sizes/font_size = 6
 text = "WASD:Mover | Z/Esp:Accion | Esc:Pausa"
 horizontal_alignment = 1
+
+[node name="Transcision" type="Sprite2D" parent="." unique_id=777818385]
+position = Vector2(127.99999, 119.5)
+scale = Vector2(0.13020833, 0.22314817)
+texture = ExtResource("3_w80hv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Transcision" unique_id=1427893513]
+libraries/ = SubResource("AnimationLibrary_erexr")
+autoplay = &"Fade_out"

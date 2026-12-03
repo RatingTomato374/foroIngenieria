@@ -1,26 +1,33 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://cuhf55e64unci"]
 
-[ext_resource type="Script" path="res://diego/screen_1_maze.gd" id="1_maze"]
-[ext_resource type="TileSet" path="res://shared/assets/tileset.tres" id="2_tileset"]
+[ext_resource type="Script" uid="uid://b6avnyx4au4p7" path="res://diego/screen_1_maze.gd" id="1_maze"]
+[ext_resource type="TileSet" uid="uid://cva6uq7567ubq" path="res://shared/assets/tileset.tres" id="2_tileset"]
+[ext_resource type="PackedScene" uid="uid://b02ske7rsbb8g" path="res://angel/control.tscn" id="3_ufsa6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
 size = Vector2(16, 16)
 
-[node name="Screen1Maze" type="Node2D"]
+[node name="Screen1Maze" type="Node2D" unique_id=1652858386]
 script = ExtResource("1_maze")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="."]
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1244578634]
 tile_set = ExtResource("2_tileset")
 
-[node name="SpawnPoint" type="Marker2D" parent="."]
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1717273821]
 position = Vector2(128, 216)
 
-[node name="ExitArea" type="Area2D" parent="."]
+[node name="ExitArea" type="Area2D" parent="." unique_id=2135274372]
 position = Vector2(128, 24)
 collision_layer = 4
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea" unique_id=1831380209]
 shape = SubResource("RectangleShape2D_exit")
 
-[node name="Objects" type="Node2D" parent="."]
+[node name="Objects" type="Node2D" parent="." unique_id=287980322]
+
+[node name="Control" parent="." unique_id=827202574 instance=ExtResource("3_ufsa6")]
+offset_left = 216.0
+offset_top = 215.0
+offset_right = 256.0
+offset_bottom = 255.0
