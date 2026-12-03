@@ -15,7 +15,8 @@ func show_result(is_victory: bool) -> void:
 	visible = true
 	get_tree().paused = true
 	var total: int = int(ceilf(maxf(0.0, GameManager.time_left)))
-	var time_str: String = "%02d:%02d" % [total / 60, total % 60]
+	var mins: int = floori(float(total) / 60.0)
+	var time_str: String = "%02d:%02d" % [mins, total % 60]
 	stats_label.text = "Monedas: %d   |   Tiempo: %s" % [GameManager.coins, time_str]
 
 	if is_victory:

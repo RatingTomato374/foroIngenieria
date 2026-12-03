@@ -65,7 +65,7 @@ func _on_screen_changed(screen_number: int) -> void:
 
 func _on_time_changed(seconds_left: float) -> void:
 	var total: int = int(ceilf(maxf(0.0, seconds_left)))
-	var mins: int = total / 60
+	var mins: int = floori(float(total) / 60.0)
 	var secs: int = total % 60
 	time_label.text = "%02d:%02d" % [mins, secs]
 	time_label.modulate = Color("#E63946") if total <= 30 else Color("#FFF4D2")
