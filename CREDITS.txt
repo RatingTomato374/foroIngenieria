@@ -17,6 +17,7 @@ CREDITS — Concurso Nacional de Retro Game 8 Bits (6.º Foro Nacional de Ingeni
 --------------------------------------------
 - Música de fondo ("Desert theme" / archivo original caravan.ogg.ogg, integrado como shared/assets/audio/bgm_temple.ogg) — Autor: yd — Licencia: CC0 (Public Domain) — https://opengameart.org/content/desert-theme
 - Efectos de sonido 8-bit (sfx_coin.wav, sfx_damage.wav, sfx_switch.wav, sfx_click.wav, sfx_win.wav) — Generados por Sebastian Guerra con jsfxr (https://sfxr.me/) — Licencia: CC0 / Dominio Público.
+- Fuente pixel art "Press Start 2P" (shared/assets/font.ttf, licencia completa en shared/assets/OFL.txt) — Autor: CodeMan38 — Licencia: SIL Open Font License 1.1 — https://fonts.google.com/specimen/Press+Start+2P
 
 4. ASSETS Y CONTENIDO ASISTIDO CON IA GENERATIVA
 ------------------------------------------------

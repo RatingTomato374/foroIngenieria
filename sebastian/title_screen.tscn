@@ -61,17 +61,16 @@ stretch_mode = 5
 [node name="TitleLabel" type="Label" parent="CenterBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.960784, 0.772549, 0.258824, 1)
-theme_override_font_sizes/font_size = 11
+theme_override_font_sizes/font_size = 8
 text = "EL CORAZON DE AURELIA"
 horizontal_alignment = 1
 
 [node name="StoryLabel" type="Label" parent="CenterBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.956863, 0.823529, 1)
-theme_override_font_sizes/font_size = 7
+theme_override_font_sizes/font_size = 6
 text = "Atrapado en el Templo de las Arenas Perdidas.
-Supera sus trampas y acertijos antes de que
-el tiempo te sepulte para siempre."
+Supera trampas y acertijos antes de que el tiempo se agote."
 horizontal_alignment = 1
 autowrap_mode = 2
 
@@ -79,12 +78,12 @@ autowrap_mode = 2
 custom_minimum_size = Vector2(96, 22)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 9
+theme_override_font_sizes/font_size = 8
 text = "JUGAR"
 
 [node name="ControlsHint" type="Label" parent="CenterBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.482353, 0.427451, 0.552941, 1)
 theme_override_font_sizes/font_size = 6
-text = "WASD/Flechas: Mover  |  Espacio/Z: Accion  |  Esc: Pausa"
+text = "WASD:Mover | Z/Esp:Accion | Esc:Pausa"
 horizontal_alignment = 1
