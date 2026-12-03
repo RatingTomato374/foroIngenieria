@@ -2,12 +2,14 @@ extends Control
 
 @onready var resume_button: Button = $Panel/Box/ResumeButton
 @onready var restart_button: Button = $Panel/Box/RestartButton
+@onready var quit_button: Button = $Panel/Box/QuitButton
 
 
 func _ready() -> void:
 	visible = false
 	resume_button.pressed.connect(_on_resume_pressed)
 	restart_button.pressed.connect(_on_restart_pressed)
+	quit_button.pressed.connect(_on_quit_pressed)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -33,3 +35,7 @@ func _on_resume_pressed() -> void:
 func _on_restart_pressed() -> void:
 	visible = false
 	GameManager.reset_game()
+
+
+func _on_quit_pressed() -> void:
+	get_tree().quit()

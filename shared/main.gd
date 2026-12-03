@@ -1,13 +1,16 @@
 extends Node2D
 
 ## Escena principal de integración ("El Corazón de Aurelia").
-## Carga las 3 pantallas, spawnea al jugador en cada SpawnPoint y controla UI + Audio.
+## Carga cualquiera de las 6 pantallas, spawnea a Kami en el Marker2D indicado y controla UI + Audio.
 
 const PLAYER_SCENE_PATH: String = "res://diego/player.tscn"
 const SCREEN_PATHS: Dictionary = {
-	1: "res://diego/screen_1_maze.tscn",
-	2: "res://luis/screen_2_challenge.tscn",
-	3: "res://angel/screen_3_sanctuary.tscn",
+	0: ["res://diego/screen_0_lobby.tscn", "res://luis/screen_1_maze.tscn", "res://diego/screen_1_maze.tscn"],
+	1: ["res://luis/screen_1_maze.tscn", "res://diego/screen_1_maze.tscn"],
+	11: ["res://diego/screen_1a_secret_a.tscn"],
+	12: ["res://sebastian/screen_1b_secret_b.tscn"],
+	2: ["res://luis/screen_2_challenge.tscn"],
+	3: ["res://angel/screen_3_sanctuary.tscn"],
 }
 const BGM_PATH: String = "res://shared/assets/audio/bgm_temple.ogg"
 const SFX_MAP: Dictionary = {
@@ -53,11 +56,19 @@ func _on_screen_requested(screen_number: int) -> void:
 	pause_menu.visible = false
 	end_screen.visible = false
 	hud.visible = true
-	if screen_number > 1:
-		_play_sfx_by_name("door")
-	else:
+	if screen_number == 0:
 		_play_sfx_by_name("click")
+	else:
+		_play_sfx_by_name("door")
 	call_deferred("_load_screen", screen_number)
+
+
+func _resolve_screen_path(screen_number: int) -> String:
+	var candidates: Array = SCREEN_PATHS.get(screen_number, [])
+	for candidate in candidates:
+		if ResourceLoader.exists(candidate):
+			return candidate
+	return ""
 
 
 func _load_screen(screen_number: int) -> void:
@@ -68,9 +79,9 @@ func _load_screen(screen_number: int) -> void:
 		_player_node.queue_free()
 		_player_node = null
 
-	var path: String = SCREEN_PATHS.get(screen_number, "")
-	if path.is_empty() or not ResourceLoader.exists(path):
-		push_warning("Pantalla %d no encontrada en %s" % [screen_number, path])
+	var path: String = _resolve_screen_path(screen_number)
+	if path.is_empty():
+		push_warning("Pantalla %d no encontrada." % screen_number)
 		return
 
 	var screen_scene: PackedScene = load(path)
@@ -80,7 +91,9 @@ func _load_screen(screen_number: int) -> void:
 	if ResourceLoader.exists(PLAYER_SCENE_PATH):
 		var player_scene: PackedScene = load(PLAYER_SCENE_PATH)
 		_player_node = player_scene.instantiate()
-		var spawn: Node2D = _current_screen_node.get_node_or_null("SpawnPoint")
+		var spawn: Node2D = _current_screen_node.get_node_or_null(GameManager.next_spawn_name)
+		if spawn == null:
+			spawn = _current_screen_node.get_node_or_null("SpawnPoint")
 		_player_node.position = spawn.global_position if spawn else Vector2(128, 208)
 		world.add_child(_player_node)
 
