@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://boxlscmju1ynk"]
+
+[node name="DialogBox" type="CanvasLayer" unique_id=990936581]
+process_mode = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=832773023]
+offset_right = 40.0
+offset_bottom = 40.0

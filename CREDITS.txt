@@ -2,11 +2,11 @@ CREDITS — Concurso Nacional de Retro Game 8 Bits (6.º Foro Nacional de Ingeni
 ===========================================================================================
 
 1. EQUIPO DE DESARROLLO
------------------------
-- Angel Francisco Jua...
-- Diego Eduardo Avel...
-- Luis Angel Arvizu R...
-- Sebastian Guerra Rivera
+
+- Angel Francisco 
+- Diego Eduardo 
+- Luis Angel Arvizu 
+- Sebastian Guerra 
 
 2. MOTOR Y LIBRERÍAS
 --------------------
