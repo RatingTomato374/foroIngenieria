@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://luis/screen_2_challenge.gd" id="1_screen2"]
+[ext_resource type="TileSet" path="res://shared/assets/tileset.tres" id="2_tileset"]
+[ext_resource type="PackedScene" path="res://luis/guardian_npc.tscn" id="3_guardian"]
+[ext_resource type="Texture2D" path="res://shared/assets/sprites/chest_closed.png" id="4_chest"]
+[ext_resource type="PackedScene" path="res://luis/dialog_box.tscn" id="5_dialog"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blocker"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(24, 16)
+
+[node name="Screen2Challenge" type="Node2D"]
+script = ExtResource("1_screen2")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_set = ExtResource("2_tileset")
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(128, 216)
+
+[node name="GuardianNPC" parent="." instance=ExtResource("3_guardian")]
+position = Vector2(128, 72)
+
+[node name="Chest" type="Sprite2D" parent="."]
+position = Vector2(152, 72)
+texture = ExtResource("4_chest")
+
+[node name="ExitBlocker" type="StaticBody2D" parent="."]
+position = Vector2(128, 24)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitBlocker"]
+shape = SubResource("RectangleShape2D_blocker")
+
+[node name="ExitArea" type="Area2D" parent="."]
+position = Vector2(128, 24)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea"]
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="DialogBox" parent="." instance=ExtResource("5_dialog")]

@@ -24,6 +24,7 @@ CREDITS — Concurso Nacional de Retro Game 8 Bits (6.º Foro Nacional de Ingeni
 - Herramienta: Antigravity (asistente de programación)
 - Uso:
   * Configuración inicial de Git, estructura del proyecto y parámetros base de Godot 4 (256x240).
-  * Esqueleto de shared/game_manager.gd (contrato de señales/estado global).
+  * Esqueleto de shared/game_manager.gd (contrato de señales/estado global) y shared/main.tscn / main.gd.
   * Assets base 16x16 con paleta de 16 colores ("Aurelia 16"): shared/assets/tileset.png, shared/assets/tileset.tres y sprites base en shared/assets/sprites/ (excepto el sprite del jugador, creado por Diego Eduardo Avelino).
+  * Andamiaje de escenas y scripts base de UI (sebastian/) y de las 3 pantallas/objetos (diego/, luis/, angel/) para su personalización por el equipo.
 - [Agregar aquí cualquier otro asset o código asistido con IA durante el desarrollo]

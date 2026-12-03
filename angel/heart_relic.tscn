@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://angel/heart_relic.gd" id="1_relic"]
+[ext_resource type="Texture2D" path="res://shared/assets/sprites/heart_relic.png" id="2_relic"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_relic"]
+size = Vector2(14, 14)
+
+[node name="HeartRelic" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_relic")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_relic")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_relic")
