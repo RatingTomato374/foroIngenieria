@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://dmdrkryw6uhip"]
 
-[ext_resource type="Script" path="res://diego/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://c1r7ddwmsatst" path="res://diego/player.gd" id="1_player"]
+[ext_resource type="SpriteFrames" uid="uid://dcx1xqhewrxms" path="res://personaje.tres" id="2_luij5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(12, 12)
@@ -8,26 +9,29 @@ size = Vector2(12, 12)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_interact"]
 size = Vector2(18, 18)
 
-[node name="Player" type="CharacterBody2D" groups=["player"]]
+[node name="Player" type="CharacterBody2D" unique_id=1307054663 node_paths=PackedStringArray("anim") groups=["player"]]
 collision_layer = 2
-collision_mask = 1
 script = ExtResource("1_player")
+anim = NodePath("AnimatedSprite2D")
 
-[node name="Placeholder" type="ColorRect" parent="."]
+[node name="Placeholder" type="ColorRect" parent="." unique_id=1100546344]
 offset_left = -6.0
 offset_top = -6.0
 offset_right = 6.0
 offset_bottom = 6.0
 color = Color(0.172549, 0.768627, 0.721569, 1)
+metadata/_edit_use_anchors_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=448233878]
 shape = SubResource("RectangleShape2D_body")
 
-[node name="InteractArea" type="Area2D" parent="."]
+[node name="InteractArea" type="Area2D" parent="." unique_id=1667882237]
 collision_layer = 0
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=1352470476]
 shape = SubResource("RectangleShape2D_interact")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1787388319]
+sprite_frames = ExtResource("2_luij5")
+animation = &"idle_derecha"
