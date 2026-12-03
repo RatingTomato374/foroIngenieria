@@ -76,12 +76,23 @@ Supera trampas y acertijos antes de que el tiempo se agote."
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="PlayButton" type="Button" parent="CenterBox" unique_id=1978262425]
-custom_minimum_size = Vector2(96, 22)
+[node name="Buttons" type="HBoxContainer" parent="CenterBox"]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="CenterBox/Buttons"]
+custom_minimum_size = Vector2(78, 22)
+layout_mode = 2
 theme_override_font_sizes/font_size = 8
 text = "JUGAR"
+
+[node name="QuitButton" type="Button" parent="CenterBox/Buttons"]
+custom_minimum_size = Vector2(78, 22)
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "SALIR"
 
 [node name="ControlsHint" type="Label" parent="CenterBox" unique_id=49070372]
 layout_mode = 2
