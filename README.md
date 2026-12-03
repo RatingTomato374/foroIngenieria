@@ -13,14 +13,14 @@ Al ingresar al templo, comienza a explorar sus misteriosos pasillos y antiguas c
 Aventura **2D Top-Down de 6 pantallas (`256 × 240 px`)** contra reloj (*arenas del tiempo*, `180 s`) y con **3 corazones de vida**:
 
 ```text
-                       [3. Santuario del Corazón]   (angel/screen_3_sanctuary.tscn)
-                                   ▲
-                       [2. Puente Roto + Guardián]  (luis/screen_2_challenge.tscn)
-                                   ▲ (reparar puente con 3 tablones)
+					   [3. Santuario del Corazón]   (angel/screen_3_sanctuary.tscn)
+								   ▲
+					   [2. Puente Roto + Guardián]  (luis/screen_2_challenge.tscn)
+								   ▲ (reparar puente con 3 tablones)
   [11. Secreto A] ◄─── [1. Laberinto Central] ───► [12. Secreto B]
    (Tablón #2)          (Tablón #1)                 (Tablón #3)
-                                   ▲
-                       [0. Lobby: Entrada Sellada]  (diego/screen_0_lobby.tscn)
+								   ▲
+					   [0. Lobby: Entrada Sellada]  (diego/screen_0_lobby.tscn)
 ```
 
 - **ID `0` — Lobby (Entrada Sellada):** Kami entra al templo, la puerta se sella detrás y el jugador practica controles/interacción antes de pasar arriba al Laberinto.
@@ -56,12 +56,12 @@ Aventura **2D Top-Down de 6 pantallas (`256 × 240 px`)** contra reloj (*arenas 
 - **Contrato de `GameManager` (`res://shared/game_manager.gd`):**
   - **Variables:** `hp` (`3`), `coins` (`0`), `planks` (`0..3`, `PLANKS_REQUIRED = 3`), `bridge_repaired` (`false`), `time_left` (`180.0`), `current_screen`, `next_spawn_name`.
   - **Métodos clave:**
-    - `GameManager.go_to_screen(id, spawn_name := "SpawnPoint")` — IDs: `0` Lobby, `1` Laberinto, `11` Secreto A, `12` Secreto B, `2` Puente/Guardián, `3` Santuario.
-    - `GameManager.add_plank(1, "plank_1")` — suma tablón único (no se duplica al regresar a la sala).
-    - `GameManager.has_collected_plank("plank_1")` — para ocultar el tablón si ya fue recogido.
-    - `GameManager.repair_bridge()` — devuelve `true` si hay `3/3` tablones (y avisa por HUD si faltan).
-    - `GameManager.show_message("texto")` — muestra aviso retro 2.5 s en el HUD.
-    - `GameManager.add_coin(1)`, `GameManager.damage_player(1)`, `GameManager.play_sfx("switch" | "door" | "click")`, `GameManager.win_game()`, `GameManager.reset_game()`.
+	- `GameManager.go_to_screen(id, spawn_name := "SpawnPoint")` — IDs: `0` Lobby, `1` Laberinto, `11` Secreto A, `12` Secreto B, `2` Puente/Guardián, `3` Santuario.
+	- `GameManager.add_plank(1, "plank_1")` — suma tablón único (no se duplica al regresar a la sala).
+	- `GameManager.has_collected_plank("plank_1")` — para ocultar el tablón si ya fue recogido.
+	- `GameManager.repair_bridge()` — devuelve `true` si hay `3/3` tablones (y avisa por HUD si faltan).
+	- `GameManager.show_message("texto")` — muestra aviso retro 2.5 s en el HUD.
+	- `GameManager.add_coin(1)`, `GameManager.damage_player(1)`, `GameManager.play_sfx("switch" | "door" | "click")`, `GameManager.win_game()`, `GameManager.reset_game()`.
 
 ---
 
