@@ -52,3 +52,4 @@ func _start_invincibility() -> void:
 		elapsed += blink_step
 	modulate.a = 1.0
 	_is_invincible = false
+ 
