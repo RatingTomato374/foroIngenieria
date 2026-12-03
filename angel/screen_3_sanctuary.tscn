@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cjd6e20saq6fu"]
+[gd_scene format=4 uid="uid://cjd6e20saq6fu"]
 
 [ext_resource type="Script" uid="uid://b5esx4qjuq0ft" path="res://angel/screen_3_sanctuary.gd" id="1_sanctuary"]
 [ext_resource type="Texture2D" uid="uid://bsat1k6qeevoq" path="res://angel/fondo_escena_3.jpg" id="2_pirse"]
@@ -26,16 +26,17 @@ offset_right = 250.0
 offset_bottom = 255.0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=938545582]
+tile_map_data = PackedByteArray("AAAFAAEAAAAAAAEAAAAFAAIAAAAAAAEAAAAFAAMAAAAAAAEAAAAFAAQAAAAAAAEAAAAFAAUAAAAAAAEAAAAFAAYAAAAAAAEAAAAKAAEAAAAAAAEAAAAKAAIAAAAAAAEAAAAKAAMAAAAAAAEAAAAKAAQAAAAAAAEAAAAKAAUAAAAAAAEAAAAKAAYAAAAAAAEAAAAFAAAAAAAAAAEAAAAGAAAAAAAAAAEAAAAHAAAAAAAAAAEAAAAIAAAAAAAAAAEAAAAJAAAAAAAAAAEAAAAKAAAAAAAAAAEAAAAFAAkAAAAAAAEAAAAFAAoAAAAAAAEAAAAFAAsAAAAAAAEAAAAFAAwAAAAAAAEAAAAFAA0AAAAAAAEAAAAFAA4AAAAAAAEAAAAKAAkAAAAAAAEAAAAKAAoAAAAAAAEAAAAKAAsAAAAAAAEAAAAKAAwAAAAAAAEAAAAKAA0AAAAAAAEAAAAKAA4AAAAAAAEAAAA=")
 tile_set = ExtResource("2_tileset")
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=791056471]
 position = Vector2(128, 216)
 
 [node name="Switch1" parent="." unique_id=1812117564 instance=ExtResource("3_switch")]
-position = Vector2(64, 144)
+position = Vector2(26, 210)
 
 [node name="Switch2" parent="." unique_id=193311794 instance=ExtResource("3_switch")]
-position = Vector2(192, 144)
+position = Vector2(227, 41)
 
 [node name="Spikes1" parent="." unique_id=1306213448 instance=ExtResource("4_spikes")]
 position = Vector2(96, 128)
