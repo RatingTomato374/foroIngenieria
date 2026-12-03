@@ -1,7 +1,9 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://cjd6e20saq6fu"]
 
-[ext_resource type="Script" path="res://angel/screen_3_sanctuary.gd" id="1_sanctuary"]
-[ext_resource type="TileSet" path="res://shared/assets/tileset.tres" id="2_tileset"]
+[ext_resource type="Script" uid="uid://b5esx4qjuq0ft" path="res://angel/screen_3_sanctuary.gd" id="1_sanctuary"]
+[ext_resource type="Texture2D" uid="uid://bsat1k6qeevoq" path="res://angel/fondo_escena_3.jpg" id="2_pirse"]
+[ext_resource type="TileSet" uid="uid://cva6uq7567ubq" path="res://shared/assets/tileset.tres" id="2_tileset"]
+[ext_resource type="PackedScene" uid="uid://b02ske7rsbb8g" path="res://angel/control.tscn" id="3_10dyb"]
 [ext_resource type="PackedScene" path="res://angel/switch.tscn" id="3_switch"]
 [ext_resource type="PackedScene" path="res://angel/spikes.tscn" id="4_spikes"]
 [ext_resource type="PackedScene" path="res://angel/heart_relic.tscn" id="5_relic"]
@@ -9,41 +11,51 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_barrier"]
 size = Vector2(48, 12)
 
-[node name="Screen3Sanctuary" type="Node2D"]
+[node name="Screen3Sanctuary" type="Node2D" unique_id=987559921]
 script = ExtResource("1_sanctuary")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="."]
+[node name="fondo" type="Sprite2D" parent="." unique_id=245449160]
+position = Vector2(125.499985, 120.50001)
+scale = Vector2(0.21416669, 0.2622768)
+texture = ExtResource("2_pirse")
+
+[node name="Control" parent="." unique_id=827202574 instance=ExtResource("3_10dyb")]
+offset_left = 210.0
+offset_top = 215.0
+offset_right = 250.0
+offset_bottom = 255.0
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=938545582]
 tile_set = ExtResource("2_tileset")
 
-[node name="SpawnPoint" type="Marker2D" parent="."]
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=791056471]
 position = Vector2(128, 216)
 
-[node name="Switch1" parent="." instance=ExtResource("3_switch")]
+[node name="Switch1" parent="." unique_id=1812117564 instance=ExtResource("3_switch")]
 position = Vector2(64, 144)
 
-[node name="Switch2" parent="." instance=ExtResource("3_switch")]
+[node name="Switch2" parent="." unique_id=193311794 instance=ExtResource("3_switch")]
 position = Vector2(192, 144)
 
-[node name="Spikes1" parent="." instance=ExtResource("4_spikes")]
+[node name="Spikes1" parent="." unique_id=1306213448 instance=ExtResource("4_spikes")]
 position = Vector2(96, 128)
 
-[node name="Spikes2" parent="." instance=ExtResource("4_spikes")]
+[node name="Spikes2" parent="." unique_id=1315117000 instance=ExtResource("4_spikes")]
 position = Vector2(160, 128)
 
-[node name="Barrier" type="StaticBody2D" parent="."]
+[node name="Barrier" type="StaticBody2D" parent="." unique_id=1280478266]
 position = Vector2(128, 72)
-collision_layer = 1
 collision_mask = 0
 
-[node name="Visual" type="ColorRect" parent="Barrier"]
+[node name="Visual" type="ColorRect" parent="Barrier" unique_id=1845343714]
 offset_left = -24.0
 offset_top = -6.0
 offset_right = 24.0
 offset_bottom = 6.0
 color = Color(0.172549, 0.768627, 0.721569, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Barrier"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barrier" unique_id=964971454]
 shape = SubResource("RectangleShape2D_barrier")
 
-[node name="HeartRelic" parent="." instance=ExtResource("5_relic")]
+[node name="HeartRelic" parent="." unique_id=743474802 instance=ExtResource("5_relic")]
 position = Vector2(128, 44)

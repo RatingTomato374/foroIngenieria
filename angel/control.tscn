@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b02ske7rsbb8g"]
 
-[ext_resource type="Script" path="res://angel/button.gd" id="1_56jsk"]
+[ext_resource type="Script" uid="uid://bmbp7mq457a3w" path="res://angel/button.gd" id="1_56jsk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3nda5"]
 bg_color = Color(0.7265625, 0.014190674, 0.014190674, 1)
@@ -27,8 +27,8 @@ offset_bottom = 40.0
 
 [node name="Button" type="Button" parent="." unique_id=1894796654]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_3nda5")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_tbcmv")
 theme_override_styles/hover = SubResource("StyleBoxFlat_sl6qq")
