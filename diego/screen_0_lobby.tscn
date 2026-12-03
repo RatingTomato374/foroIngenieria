@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://dlg24vtqg62vi"]
 
 [ext_resource type="Script" uid="uid://dd6artuxlmwd3" path="res://diego/screen_0_lobby.gd" id="1_lobby"]
-[ext_resource type="TileSet" path="res://shared/assets/tileset.tres" id="2_tileset"]
+[ext_resource type="TileSet" uid="uid://500b617v2j4u" path="res://shared/assets/tileset.tres" id="2_tileset"]
+[ext_resource type="Texture2D" uid="uid://c2453tmlfbucf" path="res://diego/espacio_alterno.jpeg" id="3_u7w1e"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
 size = Vector2(24, 16)
+
+[sub_resource type="GDScript" id="GDScript_u7w1e"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ty0te"]
 
 [node name="Screen0Lobby" type="Node2D" unique_id=1435357190]
 script = ExtResource("1_lobby")
@@ -24,3 +29,12 @@ collision_mask = 2
 shape = SubResource("RectangleShape2D_exit")
 
 [node name="Objects" type="Node2D" parent="." unique_id=1527794907]
+
+[node name="EspacioAlterno" type="Sprite2D" parent="." unique_id=1499129186]
+position = Vector2(129, 120)
+scale = Vector2(0.23880598, 0.27303758)
+texture = ExtResource("3_u7w1e")
+script = SubResource("GDScript_u7w1e")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="EspacioAlterno" unique_id=344665911]
+physics_material_override = SubResource("PhysicsMaterial_ty0te")
