@@ -9,6 +9,7 @@ signal time_changed(seconds_left: float)
 signal screen_requested(screen_number: int)
 signal victory()
 signal game_over()
+signal sfx_requested(sfx_name: String)
 
 const MAX_HP: int = 3
 const INITIAL_TIME: float = 180.0
@@ -86,3 +87,7 @@ func win_game() -> void:
 
 	is_running = false
 	victory.emit()
+
+
+func play_sfx(sfx_name: String) -> void:
+	sfx_requested.emit(sfx_name)

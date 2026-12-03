@@ -1,13 +1,23 @@
 extends Node2D
 
 ## Escena principal de integración ("El Corazón de Aurelia").
-## Carga las 3 pantallas y spawnea al jugador en cada SpawnPoint.
+## Carga las 3 pantallas, spawnea al jugador en cada SpawnPoint y controla UI + Audio.
 
 const PLAYER_SCENE_PATH: String = "res://diego/player.tscn"
 const SCREEN_PATHS: Dictionary = {
 	1: "res://diego/screen_1_maze.tscn",
 	2: "res://luis/screen_2_challenge.tscn",
 	3: "res://angel/screen_3_sanctuary.tscn",
+}
+const BGM_PATH: String = "res://shared/assets/audio/bgm_temple.ogg"
+const SFX_MAP: Dictionary = {
+	"coin": {"path": "res://shared/assets/audio/sfx_coin.wav", "pitch": 1.0},
+	"damage": {"path": "res://shared/assets/audio/sfx_damage.wav", "pitch": 1.0},
+	"switch": {"path": "res://shared/assets/audio/sfx_switch.wav", "pitch": 1.0},
+	"click": {"path": "res://shared/assets/audio/sfx_click.wav", "pitch": 1.0},
+	"door": {"path": "res://shared/assets/audio/sfx_win.wav", "pitch": 0.9},
+	"win": {"path": "res://shared/assets/audio/sfx_win.wav", "pitch": 1.1},
+	"gameover": {"path": "res://shared/assets/audio/sfx_damage.wav", "pitch": 0.6},
 }
 
 @onready var world: Node2D = $World
@@ -28,6 +38,7 @@ func _ready() -> void:
 	GameManager.game_over.connect(_on_game_over)
 	GameManager.coins_changed.connect(_on_coins_changed)
 	GameManager.hp_changed.connect(_on_hp_changed)
+	GameManager.sfx_requested.connect(_play_sfx_by_name)
 
 	hud.visible = false
 	title_screen.visible = true
@@ -42,6 +53,10 @@ func _on_screen_requested(screen_number: int) -> void:
 	pause_menu.visible = false
 	end_screen.visible = false
 	hud.visible = true
+	if screen_number > 1:
+		_play_sfx_by_name("door")
+	else:
+		_play_sfx_by_name("click")
 	call_deferred("_load_screen", screen_number)
 
 
@@ -71,33 +86,44 @@ func _load_screen(screen_number: int) -> void:
 
 
 func _on_victory() -> void:
-	_play_sfx("res://shared/assets/audio/sfx_win.wav")
+	_play_sfx_by_name("win")
 	end_screen.show_result(true)
 
 
 func _on_game_over() -> void:
-	_play_sfx("res://shared/assets/audio/sfx_gameover.wav")
+	_play_sfx_by_name("gameover")
 	end_screen.show_result(false)
 
 
 func _on_coins_changed(new_coins: int) -> void:
 	if new_coins > 0:
-		_play_sfx("res://shared/assets/audio/sfx_coin.wav")
+		_play_sfx_by_name("coin")
 
 
 func _on_hp_changed(new_hp: int) -> void:
 	if new_hp < GameManager.MAX_HP and new_hp > 0:
-		_play_sfx("res://shared/assets/audio/sfx_damage.wav")
+		_play_sfx_by_name("damage")
 
 
 func _try_start_bgm() -> void:
-	var bgm_path: String = "res://shared/assets/audio/bgm_temple.ogg"
-	if ResourceLoader.exists(bgm_path):
-		bgm_player.stream = load(bgm_path)
-		bgm_player.play()
+	if not ResourceLoader.exists(BGM_PATH):
+		return
+	var stream: AudioStream = load(BGM_PATH)
+	if stream is AudioStreamOggVorbis:
+		stream.loop = true
+	bgm_player.stream = stream
+	bgm_player.volume_db = -6.0
+	bgm_player.finished.connect(bgm_player.play)
+	bgm_player.play()
 
 
-func _play_sfx(path: String) -> void:
-	if ResourceLoader.exists(path):
-		sfx_player.stream = load(path)
-		sfx_player.play()
+func _play_sfx_by_name(sfx_name: String) -> void:
+	if not SFX_MAP.has(sfx_name):
+		return
+	var entry: Dictionary = SFX_MAP[sfx_name]
+	var path: String = entry["path"]
+	if not ResourceLoader.exists(path):
+		return
+	sfx_player.stream = load(path)
+	sfx_player.pitch_scale = entry.get("pitch", 1.0)
+	sfx_player.play()

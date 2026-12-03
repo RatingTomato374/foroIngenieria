@@ -15,8 +15,8 @@ CREDITS — Concurso Nacional de Retro Game 8 Bits (6.º Foro Nacional de Ingeni
 
 3. ASSETS DE TERCEROS (ARTE, AUDIO, FUENTES)
 --------------------------------------------
-[Registrar TODO asset que no haya creado el equipo con autor, enlace y licencia]
-- Ejemplo: Fuente pixel art "X" — Autor — Licencia CC0 / SIL OFL — URL
+- Música de fondo ("Desert theme" / archivo original caravan.ogg.ogg, integrado como shared/assets/audio/bgm_temple.ogg) — Autor: yd — Licencia: CC0 (Public Domain) — https://opengameart.org/content/desert-theme
+- Efectos de sonido 8-bit (sfx_coin.wav, sfx_damage.wav, sfx_switch.wav, sfx_click.wav, sfx_win.wav) — Generados por Sebastian Guerra con jsfxr (https://sfxr.me/) — Licencia: CC0 / Dominio Público.
 
 4. ASSETS Y CONTENIDO ASISTIDO CON IA GENERATIVA
 ------------------------------------------------
