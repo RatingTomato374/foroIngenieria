@@ -1,48 +1,47 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://baf4uqt2enhal"]
 
-[ext_resource type="Script" path="res://luis/dialog_box.gd" id="1_dialog"]
+[ext_resource type="Script" uid="uid://cjsddhucwstrm" path="res://luis/dialog_box.gd" id="1_dialog"]
 
-[node name="DialogBox" type="CanvasLayer"]
+[node name="DialogBox" type="CanvasLayer" unique_id=1014956863]
 process_mode = 3
 visible = false
 script = ExtResource("1_dialog")
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Panel" type="PanelContainer" parent="." unique_id=194900442]
 offset_left = 8.0
 offset_top = 132.0
 offset_right = 248.0
 offset_bottom = 236.0
 
-[node name="Box" type="VBoxContainer" parent="Panel"]
+[node name="Box" type="VBoxContainer" parent="Panel" unique_id=1407973033]
 layout_mode = 2
 theme_override_constants/separation = 3
 
-[node name="QuestionLabel" type="Label" parent="Panel/Box"]
+[node name="QuestionLabel" type="Label" parent="Panel/Box" unique_id=1065959383]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.956863, 0.823529, 1)
 theme_override_font_sizes/font_size = 7
 text = "Pregunta del Guardian"
 autowrap_mode = 2
 
-[node name="FeedbackLabel" type="Label" parent="Panel/Box"]
+[node name="FeedbackLabel" type="Label" parent="Panel/Box" unique_id=614074988]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.960784, 0.772549, 0.258824, 1)
 theme_override_font_sizes/font_size = 7
-text = ""
 
-[node name="Option1" type="Button" parent="Panel/Box"]
+[node name="Option1" type="Button" parent="Panel/Box" unique_id=427300423]
 layout_mode = 2
 theme_override_font_sizes/font_size = 7
 text = "Opcion 1"
 alignment = 0
 
-[node name="Option2" type="Button" parent="Panel/Box"]
+[node name="Option2" type="Button" parent="Panel/Box" unique_id=538903692]
 layout_mode = 2
 theme_override_font_sizes/font_size = 7
 text = "Opcion 2"
 alignment = 0
 
-[node name="Option3" type="Button" parent="Panel/Box"]
+[node name="Option3" type="Button" parent="Panel/Box" unique_id=132793306]
 layout_mode = 2
 theme_override_font_sizes/font_size = 7
 text = "Opcion 3"
