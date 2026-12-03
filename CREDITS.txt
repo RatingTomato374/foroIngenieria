@@ -1,0 +1,26 @@
+CREDITS — Concurso Nacional de Retro Game 8 Bits (6.º Foro Nacional de Ingenierías UVM 2026)
+===========================================================================================
+
+1. EQUIPO DE DESARROLLO
+-----------------------
+- Angel Francisco Jua...
+- Diego Eduardo Avel...
+- Luis Angel Arvizu R...
+- Sebastian Guerra Rivera
+
+2. MOTOR Y LIBRERÍAS
+--------------------
+- Godot Engine 4.7 — Licencia MIT (https://godotengine.org/license)
+- [Agregar aquí cualquier librería o plugin externo con su licencia]
+
+3. ASSETS DE TERCEROS (ARTE, AUDIO, FUENTES)
+--------------------------------------------
+[Registrar TODO asset que no haya creado el equipo con autor, enlace y licencia]
+- Ejemplo: Fuente pixel art "X" — Autor — Licencia CC0 / SIL OFL — URL
+
+4. ASSETS Y CONTENIDO ASISTIDO CON IA GENERATIVA
+------------------------------------------------
+[Obligatorio según Sección 3 de las Bases: registrar todo asset generado o asistido con IA]
+- Herramienta: [Ej. Antigravity / Gemini, etc.]
+- Uso: Configuración inicial de Git, estructura del proyecto y parámetros base de Godot 4 (256x240).
+- [Agregar aquí cualquier sprite, audio o código asistido con IA durante el desarrollo]

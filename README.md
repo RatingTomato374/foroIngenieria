@@ -1,20 +1,52 @@
-# Foro Ingeniería (Godot 4.7)
+# Foro Ingeniería — Retro Game 8 Bits (Godot 4.7)
 
-## Estructura del proyecto
-- `shared/` — Escena principal (`main.tscn`), autoloads y assets compartidos.
+> Proyecto para el **Concurso Nacional de Retro Game 8 Bits** (6.º Foro Nacional de Ingenierías UVM 2026).
+
+## Descripción del juego
+*(Completar con el nombre del juego, el tema revelado y una breve descripción.)*
+
+## Mecánicas
+*(Describir las mecánicas principales del juego.)*
+
+## Controles
+| Acción (`InputMap`) | Teclas | Uso |
+|---|---|---|
+| `move_up` | `W` / `↑` | Arriba |
+| `move_down` | `S` / `↓` | Abajo |
+| `move_left` | `A` / `←` | Izquierda |
+| `move_right` | `D` / `→` | Derecha |
+| `action_a` | `Espacio` / `Z` / `J` | Botón A (saltar / confirmar / acción principal) |
+| `action_b` | `Shift` / `X` / `K` | Botón B (atacar / correr / cancelar) |
+| `pause` | `Esc` / `P` / `Enter` | Pausa / Start |
+
+## Cumplimiento técnico 8 bits
+- **Resolución interna:** `256 × 240 px` (`stretch/mode = viewport`, `aspect = keep`, `scale_mode = integer`, escalado inicial `3×` a `768 × 720 px`, filtro `Nearest`).
+- **Paleta de color:** máximo 64 colores *(documentar la paleta elegida)*.
+- **Audio:** máximo 5 canales con timbres estilo chiptune *(documentar canales usados)*.
+- **Plataforma:** PC (Windows).
+
+## Uso de IA generativa (Declaración obligatoria)
+*(Actualizar antes de la entrega final conforme a la Sección 3 de las Bases.)*
+- **Herramienta(s) empleada(s):** Antigravity (asistente de programación).
+- **Alcance y partes asistidas:** Configuración inicial del repositorio Git, estructura de carpetas, plantillas de `README.md` y `CREDITS.txt`, y configuración base de `project.godot` (resolución `256 × 240 px`, controles y escena principal vacía).
+- **Trabajo original del equipo:** *(Describir aquí el código, diseño, arte y audio realizados por el equipo.)*
+
+---
+
+## Estructura del proyecto (para el equipo)
+- `shared/` — Escena principal (`main.tscn`), `GameManager` autoload y assets compartidos.
 - `angel/` — Trabajo de Angel Francisco.
 - `diego/` — Trabajo de Diego Eduardo.
 - `luis/` — Trabajo de Luis Angel.
 - `sebastian/` — Trabajo de Sebastian.
 
-## Reglas rápidas para no batir el repo
-1. **Cada quien trabaja solo dentro de su carpeta.** Hagan sus escenas autocontenidas ahí (ej. `diego/player.tscn`) para que luego se instancien en `shared/`.
+## Reglas rápidas de Git para el equipo
+1. **Cada quien trabaja solo dentro de su carpeta.** Hagan sus escenas autocontenidas ahí para que luego se instancien en `shared/main.tscn`.
 2. **Solo una persona edita `shared/main.tscn`** para integrar todo.
-3. **Avisar antes de tocar `project.godot`** (Input Map, Autoloads, Project Settings).
+3. **No tocar `project.godot` sin avisar** (ya tiene la resolución 256×240, controles 8-bit y `GameManager`).
 4. **Cerrar Godot** antes de hacer `git pull` o cambiar de rama.
-5. **Misma versión de Godot (4.7)** para todos y clonar el repo **fuera de OneDrive** (ej. `C:\Proyectos\foroIngenieria`).
+5. **Clonar fuera de OneDrive** (ej. `C:\Proyectos\foroIngenieria`) y usar **Godot 4.7**.
 
-## Flujo de Git sugerido
 ```bash
 # Crear tu rama la primera vez
 git checkout -b tu-nombre
