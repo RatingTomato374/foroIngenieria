@@ -1,0 +1,59 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://luis/screen_1_maze.gd" id="1_maze"]
+[ext_resource type="TileSet" path="res://shared/assets/tileset.tres" id="2_tileset"]
+[ext_resource type="PackedScene" path="res://angel/plank.tscn" id="3_plank"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(24, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(16, 24)
+
+[node name="Screen1Maze" type="Node2D"]
+script = ExtResource("1_maze")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_set = ExtResource("2_tileset")
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(128, 216)
+
+[node name="SpawnFromTop" type="Marker2D" parent="."]
+position = Vector2(128, 42)
+
+[node name="SpawnFromLeft" type="Marker2D" parent="."]
+position = Vector2(30, 128)
+
+[node name="SpawnFromRight" type="Marker2D" parent="."]
+position = Vector2(226, 128)
+
+[node name="ExitTop" type="Area2D" parent="."]
+position = Vector2(128, 22)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitTop"]
+shape = SubResource("RectangleShape2D_h")
+
+[node name="ExitLeft" type="Area2D" parent="."]
+position = Vector2(10, 128)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitLeft"]
+shape = SubResource("RectangleShape2D_v")
+
+[node name="ExitRight" type="Area2D" parent="."]
+position = Vector2(246, 128)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitRight"]
+shape = SubResource("RectangleShape2D_v")
+
+[node name="Plank1" parent="." instance=ExtResource("3_plank")]
+position = Vector2(128, 128)
+plank_id = "plank_1"
+
+[node name="Objects" type="Node2D" parent="."]

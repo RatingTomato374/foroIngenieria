@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://luis/broken_bridge.gd" id="1_bridge"]
+[ext_resource type="Texture2D" path="res://shared/assets/sprites/bridge_broken.png" id="2_broken"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_interact"]
+size = Vector2(36, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blocker"]
+size = Vector2(32, 16)
+
+[node name="BrokenBridge" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_bridge")
+
+[node name="BrokenSprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_broken")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_interact")
+
+[node name="BridgeBlocker" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BridgeBlocker"]
+shape = SubResource("RectangleShape2D_blocker")
