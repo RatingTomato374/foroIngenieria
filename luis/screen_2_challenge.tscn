@@ -1,9 +1,9 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3 uid="uid://be362fxvx8si8"]
 
-[ext_resource type="Script" path="res://luis/screen_2_challenge.gd" id="1_screen2"]
+[ext_resource type="Script" uid="uid://boxxswcefe1dg" path="res://luis/screen_2_challenge.gd" id="1_screen2"]
 [ext_resource type="TileSet" path="res://shared/assets/tileset.tres" id="2_tileset"]
 [ext_resource type="PackedScene" path="res://luis/guardian_npc.tscn" id="3_guardian"]
-[ext_resource type="Texture2D" path="res://shared/assets/sprites/chest_closed.png" id="4_chest"]
+[ext_resource type="Texture2D" uid="uid://cj02qal136o3t" path="res://shared/assets/sprites/chest_closed.png" id="4_chest"]
 [ext_resource type="PackedScene" path="res://luis/dialog_box.tscn" id="5_dialog"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_blocker"]
@@ -12,36 +12,36 @@ size = Vector2(32, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
 size = Vector2(24, 16)
 
-[node name="Screen2Challenge" type="Node2D"]
+[node name="Screen2Challenge" type="Node2D" unique_id=98791347]
 script = ExtResource("1_screen2")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="."]
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1808014260]
 tile_set = ExtResource("2_tileset")
 
-[node name="SpawnPoint" type="Marker2D" parent="."]
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1606081146]
 position = Vector2(128, 216)
 
-[node name="GuardianNPC" parent="." instance=ExtResource("3_guardian")]
-position = Vector2(128, 72)
+[node name="GuardianNPC" parent="." unique_id=1780057884 instance=ExtResource("3_guardian")]
+position = Vector2(160, 56)
 
-[node name="Chest" type="Sprite2D" parent="."]
-position = Vector2(152, 72)
+[node name="Chest" type="Sprite2D" parent="." unique_id=1696281689]
+position = Vector2(96, 56)
 texture = ExtResource("4_chest")
 
-[node name="ExitBlocker" type="StaticBody2D" parent="."]
+[node name="ExitBlocker" type="StaticBody2D" parent="." unique_id=284374257]
 position = Vector2(128, 24)
-collision_layer = 1
 collision_mask = 0
+constant_linear_velocity = Vector2(128, 24)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitBlocker"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitBlocker" unique_id=106956069]
 shape = SubResource("RectangleShape2D_blocker")
 
-[node name="ExitArea" type="Area2D" parent="."]
+[node name="ExitArea" type="Area2D" parent="." unique_id=490373336]
 position = Vector2(128, 24)
 collision_layer = 4
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea" unique_id=73890467]
 shape = SubResource("RectangleShape2D_exit")
 
-[node name="DialogBox" parent="." instance=ExtResource("5_dialog")]
+[node name="DialogBox" parent="." unique_id=179458774 instance=ExtResource("5_dialog")]
