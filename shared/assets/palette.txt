@@ -1,4 +1,4 @@
-# Paleta oficial "Aurelia 16" + "Kami" — 22 colores exactos en todo el juego (cumple límite <= 64 colores)
+# Paleta oficial "Aurelia 16" + "Kami" + "Lobby" — 29 colores exactos en todo el juego (cumple límite <= 64 colores)
 # Formato: HEX  — Uso principal
 
 # --- Aurelia 16 (escenarios, UI, objetos y guardián) ---
@@ -24,5 +24,14 @@
 #E6DDC9  — Crema / sombra cabello y cola
 #F2C9A5  — Piel clara
 #D49E7A  — Piel sombra
-#6B8E23  — Verde olivo / short
-#4A6318  — Verde olivo sombra / short
+#6B8E23  — Verde olivo / short / pasto lobby
+#4A6318  — Verde olivo sombra / short / pasto sombra
+
+# --- Colores adicionales del fondo Lobby (+7 colores = 29 totales <= 64) ---
+#14331C  — Bosque sombra profunda
+#1E5628  — Copa de árbol oscura
+#2F7A32  — Copa de árbol media
+#4D9E3A  — Copa de árbol luz / arbusto
+#36383C  — Piedra templo muy oscura
+#5A5D61  — Piedra templo sombra
+#84878A  — Piedra templo media / luz
