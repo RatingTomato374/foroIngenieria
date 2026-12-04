@@ -1,13 +1,15 @@
 extends Area2D
 
-## Puente roto interactuable (Luis): arrastra esta escena sobre el puente en screen_2_challenge.tscn.
-## Al pulsar Z / Espacio: si hay 3 tablones, repara el puente y elimina el bloqueo.
+## Puente roto interactuable (Luis Angel).
+## Al pulsar Z / Espacio: si hay 3 tablones, construye el puente de madera sobre la fosa.
 
-@onready var broken_sprite: Sprite2D = $BrokenSprite
+@onready var broken_visuals: Node2D = $BrokenVisuals
+@onready var repaired_visuals: Node2D = $RepairedVisuals
 @onready var blocker: StaticBody2D = $BridgeBlocker
 
 
 func _ready() -> void:
+	repaired_visuals.visible = false
 	if GameManager.bridge_repaired:
 		_apply_repaired_state()
 
@@ -20,6 +22,7 @@ func interact() -> void:
 
 
 func _apply_repaired_state() -> void:
-	broken_sprite.visible = false
+	broken_visuals.visible = false
+	repaired_visuals.visible = true
 	if is_instance_valid(blocker):
 		blocker.queue_free()

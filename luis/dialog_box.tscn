@@ -20,29 +20,29 @@ theme_override_constants/separation = 3
 [node name="QuestionLabel" type="Label" parent="Panel/Box" unique_id=1065959383]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.956863, 0.823529, 1)
-theme_override_font_sizes/font_size = 7
+theme_override_font_sizes/font_size = 6
 text = "Pregunta del Guardian"
 autowrap_mode = 2
 
 [node name="FeedbackLabel" type="Label" parent="Panel/Box" unique_id=614074988]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.960784, 0.772549, 0.258824, 1)
-theme_override_font_sizes/font_size = 7
+theme_override_font_sizes/font_size = 6
 
 [node name="Option1" type="Button" parent="Panel/Box" unique_id=427300423]
 layout_mode = 2
-theme_override_font_sizes/font_size = 7
+theme_override_font_sizes/font_size = 6
 text = "Opcion 1"
 alignment = 0
 
 [node name="Option2" type="Button" parent="Panel/Box" unique_id=538903692]
 layout_mode = 2
-theme_override_font_sizes/font_size = 7
+theme_override_font_sizes/font_size = 6
 text = "Opcion 2"
 alignment = 0
 
 [node name="Option3" type="Button" parent="Panel/Box" unique_id=132793306]
 layout_mode = 2
-theme_override_font_sizes/font_size = 7
+theme_override_font_sizes/font_size = 6
 text = "Opcion 3"
 alignment = 0

@@ -1,57 +1,134 @@
-[gd_scene format=4 uid="uid://be362fxvx8si8"]
+[gd_scene load_steps=19 format=3]
 
-[ext_resource type="Script" uid="uid://boxxswcefe1dg" path="res://luis/screen_2_challenge.gd" id="1_screen2"]
-[ext_resource type="TileSet" uid="uid://cva6uq7567ubq" path="res://shared/assets/tileset.tres" id="2_tileset"]
-[ext_resource type="PackedScene" path="res://luis/guardian_npc.tscn" id="3_guardian"]
-[ext_resource type="Texture2D" uid="uid://cj02qal136o3t" path="res://shared/assets/sprites/chest_closed.png" id="4_chest"]
-[ext_resource type="PackedScene" uid="uid://baf4uqt2enhal" path="res://luis/dialog_box.tscn" id="5_dialog"]
-[ext_resource type="Texture2D" uid="uid://brfvu5qa507i4" path="res://luis/faa190e1-5385-415d-82b6-b8d36a882a48.webp" id="6_jovjo"]
+[ext_resource type="Script" path="res://luis/screen_2_challenge.gd" id="1_screen2"]
+[ext_resource type="Texture2D" path="res://luis/bg_screen_2.png" id="2_bg"]
+[ext_resource type="PackedScene" path="res://luis/broken_bridge.tscn" id="3_bridge"]
+[ext_resource type="PackedScene" path="res://luis/guardian_npc.tscn" id="4_guardian"]
+[ext_resource type="Texture2D" path="res://shared/assets/sprites/chest_closed.png" id="5_chest"]
+[ext_resource type="PackedScene" path="res://luis/dialog_box.tscn" id="6_dialog"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top_left"]
+size = Vector2(118, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top_right"]
+size = Vector2(118, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side_wall"]
+size = Vector2(14, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chasm_left_upper"]
+size = Vector2(82, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chasm_left_inner"]
+size = Vector2(22, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chasm_right_upper"]
+size = Vector2(82, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chasm_right_inner"]
+size = Vector2(22, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bot_left"]
+size = Vector2(116, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bot_right"]
+size = Vector2(116, 42)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_blocker"]
-size = Vector2(51, 16)
+size = Vector2(28, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
-size = Vector2(52, 16)
+size = Vector2(24, 14)
 
-[node name="Screen2Challenge" type="Node2D" unique_id=98791347]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_back"]
+size = Vector2(26, 10)
+
+[node name="Screen2Challenge" type="Node2D"]
 script = ExtResource("1_screen2")
 
-[node name="Faa190e15385415d82b6B8d36a882a48" type="Sprite2D" parent="." unique_id=1804309820]
-position = Vector2(118.07479, 65)
-scale = Vector2(0.5199335, 0.41243494)
-texture = ExtResource("6_jovjo")
+[node name="BgScreen2" type="Sprite2D" parent="."]
+position = Vector2(128, 120)
+texture = ExtResource("2_bg")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1808014260]
-tile_map_data = PackedByteArray("AAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA0AAAAAAAAAAAABAAoAAAAAAAAAAAABAAsAAAAAAAAAAAABAAwAAAAAAAAAAAABAA0AAAAAAAAAAAACAAoAAAAAAAAAAAACAAsAAAAAAAAAAAACAAwAAAAAAAAAAAACAA0AAAAAAAAAAAADAAoAAAAAAAAAAAADAAsAAAAAAAAAAAADAAwAAAAAAAAAAAADAA0AAAAAAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAEAAwAAAAAAAAAAAAEAA0AAAAAAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAAAAAAAAAAFAAwAAAAAAAAAAAAFAA0AAAAAAAAAAAAGAAoAAAAAAAAAAAAGAAsAAAAAAAAAAAAGAAwAAAAAAAAAAAAGAA0AAAAAAAAAAAAHAAoAAAAAAAAAAAAHAAsAAAAAAAAAAAAHAAwAAAAAAAAAAAAHAA0AAAAAAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAAAAAAAAAAIAAwAAAAAAAAAAAAIAA0AAAAAAAAAAAAJAAoAAAAAAAAAAAAJAAwAAAAAAAAAAAAJAA0AAAAAAAAAAAAKAAoAAAAAAAAAAAAKAAsAAAAAAAAAAAAKAAwAAAAAAAAAAAAKAA0AAAAAAAAAAAALAAoAAAAAAAAAAAALAAsAAAAAAAAAAAALAAwAAAAAAAAAAAALAA0AAAAAAAAAAAAMAAoAAAAAAAAAAAAMAAsAAAAAAAAAAAAMAAwAAAAAAAAAAAAMAA0AAAAAAAAAAAANAAoAAAAAAAAAAAANAAsAAAAAAAAAAAANAAwAAAAAAAAAAAANAA0AAAAAAAAAAAAOAAoAAAAAAAAAAAAOAAsAAAAAAAAAAAAOAAwAAAAAAAAAAAAOAA0AAAAAAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAAAAAAAAAAPAAwAAAAAAAAAAAAPAA0AAAAAAAAAAAAJAAsAAAAAAAAAAAAAAA4AAAAAAAAAAAABAA4AAAAAAAAAAAACAA4AAAAAAAAAAAADAA4AAAAAAAAAAAAEAA4AAAAAAAAAAAAFAA4AAAAAAAAAAAAGAA4AAAAAAAAAAAAHAA4AAAAAAAAAAAAIAA4AAAAAAAAAAAAJAA4AAAAAAAAAAAAKAA4AAAAAAAAAAAALAA4AAAAAAAAAAAAMAA4AAAAAAAAAAAANAA4AAAAAAAAAAAAOAA4AAAAAAAAAAAAPAA4AAAAAAAAAAAD/////AAAAAAEAAAAAAP//AAAAAAEAAAABAP//AAAAAAEAAAACAP//AAAAAAEAAAADAP//AAAAAAEAAAAEAP//AAAAAAEAAAAFAP//AAAAAAEAAAAGAP//AAAAAAEAAAAHAP//AAAAAAEAAAAIAP//AAAAAAEAAAAJAP//AAAAAAEAAAAKAP//AAAAAAEAAAALAP//AAAAAAEAAAAMAP//AAAAAAEAAAANAP//AAAAAAEAAAAOAP//AAAAAAEAAAAPAP//AAAAAAEAAAAQAP//AAAAAAEAAAD//wAAAAAAAAEAAAD//wEAAAAAAAEAAAD//wIAAAAAAAEAAAD//wMAAAAAAAEAAAD//wQAAAAAAAEAAAD//wUAAAAAAAEAAAD//wYAAAAAAAEAAAD//wcAAAAAAAEAAAD//wgAAAAAAAEAAAD//wkAAAAAAAEAAAD//woAAAAAAAEAAAAQAAAAAAAAAAEAAAAQAAEAAAAAAAEAAAAQAAIAAAAAAAEAAAAQAAMAAAAAAAEAAAAQAAQAAAAAAAEAAAAQAAUAAAAAAAEAAAAQAAYAAAAAAAEAAAAQAAcAAAAAAAEAAAAQAAgAAAAAAAEAAAAQAAkAAAAAAAEAAAAQAAoAAAAAAAEAAAD//wsAAAAAAAEAAAD//wwAAAAAAAEAAAD//w0AAAAAAAEAAAD//w4AAAAAAAEAAAD//w8AAAAAAAEAAAAAAA8AAAAAAAEAAAABAA8AAAAAAAEAAAACAA8AAAAAAAEAAAADAA8AAAAAAAEAAAAEAA8AAAAAAAEAAAAFAA8AAAAAAAEAAAAGAA8AAAAAAAEAAAAHAA8AAAAAAAEAAAAIAA8AAAAAAAEAAAAJAA8AAAAAAAEAAAAKAA8AAAAAAAEAAAALAA8AAAAAAAEAAAAMAA8AAAAAAAEAAAANAA8AAAAAAAEAAAAOAA8AAAAAAAEAAAAPAA8AAAAAAAEAAAAQAA8AAAAAAAEAAAAQAAsAAAAAAAEAAAAQAAwAAAAAAAEAAAAQAA0AAAAAAAEAAAAQAA4AAAAAAAEAAAA=")
-tile_set = ExtResource("2_tileset")
-
-[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1606081146]
-position = Vector2(128, 216)
-
-[node name="GuardianNPC" parent="." unique_id=1780057884 instance=ExtResource("3_guardian")]
-position = Vector2(160, 56)
-
-[node name="Chest" type="Sprite2D" parent="." unique_id=1696281689]
-position = Vector2(96, 56)
-texture = ExtResource("4_chest")
-
-[node name="ExitBlocker" type="StaticBody2D" parent="." unique_id=284374257]
-position = Vector2(128, 24)
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
 collision_mask = 0
-constant_linear_velocity = Vector2(128, 24)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitBlocker" unique_id=106956069]
-position = Vector2(2.5, -14)
+[node name="TopWallLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(59, 39)
+shape = SubResource("RectangleShape2D_top_left")
+
+[node name="TopWallRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(197, 39)
+shape = SubResource("RectangleShape2D_top_right")
+
+[node name="LeftBorder" type="CollisionShape2D" parent="Walls"]
+position = Vector2(7, 120)
+shape = SubResource("RectangleShape2D_side_wall")
+
+[node name="RightBorder" type="CollisionShape2D" parent="Walls"]
+position = Vector2(249, 120)
+shape = SubResource("RectangleShape2D_side_wall")
+
+[node name="ChasmLeftOuter" type="CollisionShape2D" parent="Walls"]
+position = Vector2(55, 134)
+shape = SubResource("RectangleShape2D_chasm_left_upper")
+
+[node name="ChasmLeftInner" type="CollisionShape2D" parent="Walls"]
+position = Vector2(106, 148)
+shape = SubResource("RectangleShape2D_chasm_left_inner")
+
+[node name="ChasmRightOuter" type="CollisionShape2D" parent="Walls"]
+position = Vector2(201, 134)
+shape = SubResource("RectangleShape2D_chasm_right_upper")
+
+[node name="ChasmRightInner" type="CollisionShape2D" parent="Walls"]
+position = Vector2(150, 148)
+shape = SubResource("RectangleShape2D_chasm_right_inner")
+
+[node name="BottomWallLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(58, 221)
+shape = SubResource("RectangleShape2D_bot_left")
+
+[node name="BottomWallRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(198, 221)
+shape = SubResource("RectangleShape2D_bot_right")
+
+[node name="BrokenBridge" parent="." instance=ExtResource("3_bridge")]
+position = Vector2(128, 148)
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(128, 212)
+
+[node name="GuardianNPC" parent="." instance=ExtResource("4_guardian")]
+position = Vector2(154, 82)
+
+[node name="Chest" type="Sprite2D" parent="."]
+position = Vector2(90, 82)
+texture = ExtResource("5_chest")
+
+[node name="ExitBlocker" type="StaticBody2D" parent="."]
+position = Vector2(128, 58)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitBlocker"]
 shape = SubResource("RectangleShape2D_blocker")
 
-[node name="ExitArea" type="Area2D" parent="." unique_id=490373336]
-position = Vector2(128, 24)
+[node name="ExitArea" type="Area2D" parent="."]
+position = Vector2(128, 48)
 collision_layer = 4
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea" unique_id=73890467]
-position = Vector2(3, -14)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea"]
 shape = SubResource("RectangleShape2D_exit")
 
-[node name="DialogBox" parent="." unique_id=179458774 instance=ExtResource("5_dialog")]
-visible = true
+[node name="BackArea" type="Area2D" parent="."]
+position = Vector2(128, 236)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BackArea"]
+shape = SubResource("RectangleShape2D_back")
+
+[node name="DialogBox" parent="." instance=ExtResource("6_dialog")]
