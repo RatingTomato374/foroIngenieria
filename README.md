@@ -15,14 +15,14 @@ Al ingresar al templo, activa accidentalmente un mecanismo que provoca el cierre
 Aventura **2D Top-Down de 6 pantallas (`256 × 240 px`)** contra reloj (*arenas del tiempo*, `180 s`) y con **3 corazones de vida**:
 
 ```text
-                       [3. Santuario del Corazón]   (angel/screen_3_sanctuary.tscn)
-                                   ▲
-                       [2. Puente Roto + Guardián]  (luis/screen_2_challenge.tscn)
-                                   ▲ (reparar puente con 3 tablones)
+					   [3. Santuario del Corazón]   (angel/screen_3_sanctuary.tscn)
+								   ▲
+					   [2. Puente Roto + Guardián]  (luis/screen_2_challenge.tscn)
+								   ▲ (reparar puente con 3 tablones)
   [11. Secreto A] ◄─── [1. Laberinto Central] ───► [12. Secreto B]
    (Tablón #2)          (Tablón #1)                 (Tablón #3)
-                                   ▲
-                       [0. Lobby: Entrada Templo]   (diego/screen_0_lobby.tscn)
+								   ▲
+					   [0. Lobby: Entrada Templo]   (diego/screen_0_lobby.tscn)
 ```
 
 1. **Pantalla `0` — Entrada del Templo (Lobby):** Recorre el sendero exterior hacia la puerta del templo mientras recoges las primeras monedas.
