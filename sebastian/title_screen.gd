@@ -15,7 +15,14 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
-	if event.is_action_pressed("action_a"):
+	if event.is_action_pressed("move_left"):
+		play_button.grab_focus()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("move_right"):
+		quit_button.grab_focus()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("action_a"):
+		get_viewport().set_input_as_handled()
 		if quit_button.has_focus():
 			_on_quit_pressed()
 		else:
