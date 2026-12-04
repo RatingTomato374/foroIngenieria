@@ -4,9 +4,9 @@
 
 ## Historia
 
-Durante meses, un joven explorador llamado **Kami** ha investigado la existencia de una antigua civilización conocida como **Aurelia**, la cual desapareció misteriosamente hace cientos de años. Según antiguas leyendas, oculto entre la maleza y el desierto se encuentra el **Templo de las Arenas Perdidas**, un santuario que resguarda una reliquia conocida como ***El Corazón de Aurelia***.
+Durante meses, una joven arqueóloga llamada **Kami** ha investigado la existencia de una antigua civilización conocida como **Aurelia**, la cual desapareció misteriosamente hace cientos de años. Según antiguas leyendas, en algún lugar del desierto se encuentra el **Templo de las Arenas Perdidas**, un santuario que resguarda una reliquia conocida como ***El Corazón de Aurelia***. Convencida de que finalmente ha encontrado su ubicación, la exploradora emprende un viaje hasta descubrir la entrada de aquella antigua estructura.
 
-Al ingresar al templo, activa accidentalmente un mecanismo que provoca el cierre de la entrada y bloquea su única salida. Ahora, atrapado en un lugar lleno de trampas, acertijos y caminos ocultos, deberá recorrer sus laberintos, recolectar **3 tablones ancestrales** para reconstruir el puente sobre la fosa de arena, superar el desafío del **Guardián de Aurelia** y encontrar ***El Corazón de Aurelia*** antes de quedar sepultado para siempre bajo las arenas del tiempo.
+Al ingresar al templo, activa accidentalmente un mecanismo que provoca el cierre de la entrada y bloquea su única salida. Ahora, atrapada en un lugar lleno de trampas, acertijos y caminos ocultos, deberá recorrer sus laberintos, recolectar **3 tablones ancestrales** para reconstruir el puente sobre la fosa de arena, superar el desafío del **Guardián de Aurelia** y encontrar ***El Corazón de Aurelia*** antes de quedar sepultada para siempre bajo las arenas del tiempo.
 
 ---
 
