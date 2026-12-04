@@ -27,8 +27,8 @@ Aventura **2D Top-Down de 6 pantallas (`256 × 240 px`)** contra reloj (*arenas 
 
 1. **Pantalla `0` — Entrada del Templo (Lobby):** Recorre el sendero exterior hacia la puerta del templo mientras recoges las primeras monedas.
 2. **Pantalla `1` — El Laberinto Central:** La entrada se sella detrás de ti. Explora los pasillos del templo, esquiva picos y el escarabajo guardián, toma el **Tablón #1** y descubre las **2 grietas secretas** en los muros izquierdo y derecho.
-3. **Pantalla `11` — Camino Secreto A (Izquierda):** Cámara oculta de arenas movedizas, picos rítmicos y escarabajo patrullero que resguarda el **Tablón #2**.
-4. **Pantalla `12` — Camino Secreto B (Derecha):** Cámara oculta con barrera mágica; activa el interruptor inferior para abrir la bóveda y obtener el **Tablón #3**.
+3. **Pantalla `1.1` — Camino Secreto A (Izquierda):** Cámara oculta de arenas movedizas, picos rítmicos y escarabajo patrullero que resguarda el **Tablón #2**.
+4. **Pantalla `1.2` — Camino Secreto B (Derecha):** Cámara oculta con barrera mágica; activa el interruptor inferior para abrir la bóveda y obtener el **Tablón #3**.
 5. **Pantalla `2` — El Puente Roto y El Guardián:** Usa los **3 tablones** frente al puente roto (`Z` / `Espacio`) para reconstruirlo (si te faltan, puedes regresar abajo al Laberinto). Al cruzar, responde los **2 acertijos del Guardián de Aurelia** para abrir el cofre y desbloquear la puerta superior.
 6. **Pantalla `3` — El Santuario del Corazón:** Supera el laberinto final de trampas y el escarabajo guardián, activa los **2 interruptores** en los extremos del santuario para desactivar la barrera y toma **El Corazón de Aurelia** para ganar.
 
