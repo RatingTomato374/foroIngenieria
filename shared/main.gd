@@ -5,8 +5,8 @@ extends Node2D
 
 const PLAYER_SCENE_PATH: String = "res://diego/player.tscn"
 const SCREEN_PATHS: Dictionary = {
-	0: ["res://diego/screen_0_lobby.tscn", "res://luis/screen_1_maze.tscn", "res://diego/screen_1_maze.tscn"],
-	1: ["res://luis/screen_1_maze.tscn", "res://diego/screen_1_maze.tscn"],
+	0: ["res://diego/screen_0_lobby.tscn", "res://luis/screen_1_maze.tscn"],
+	1: ["res://luis/screen_1_maze.tscn"],
 	11: ["res://diego/screen_1a_secret_a.tscn"],
 	12: ["res://sebastian/screen_1b_secret_b.tscn"],
 	2: ["res://luis/screen_2_challenge.tscn"],

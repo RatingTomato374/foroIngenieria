@@ -139,8 +139,7 @@ text = "WASD:Mover | Z/Esp:Accion | Esc:Pausa"
 horizontal_alignment = 1
 
 [node name="Transcision" type="Sprite2D" parent="." unique_id=777818385]
-position = Vector2(127.99999, 119.5)
-scale = Vector2(0.13020833, 0.22314817)
+position = Vector2(128, 120)
 texture = ExtResource("3_w80hv")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Transcision" unique_id=1427893513]

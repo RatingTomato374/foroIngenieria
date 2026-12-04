@@ -2,32 +2,29 @@ CREDITS — Concurso Nacional de Retro Game 8 Bits (6.º Foro Nacional de Ingeni
 ===========================================================================================
 
 1. EQUIPO DE DESARROLLO
-
-- Angel Francisco 
-- Diego Eduardo 
-- Luis Angel Arvizu 
-- Sebastian Guerra 
+-----------------------
+- Angel Francisco Juarez Sandoval
+- Diego Eduardo Avelino
+- Luis Angel Arvizu
+- Sebastian Guerra Rivera
 
 2. MOTOR Y LIBRERÍAS
 --------------------
 - Godot Engine 4.7 — Licencia MIT (https://godotengine.org/license)
-- [Agregar aquí cualquier librería o plugin externo con su licencia]
 
 3. ASSETS DE TERCEROS (ARTE, AUDIO, FUENTES)
 --------------------------------------------
 - Música de fondo ("Desert theme" / archivo original caravan.ogg.ogg, integrado como shared/assets/audio/bgm_temple.ogg) — Autor: yd — Licencia: CC0 (Public Domain) — https://opengameart.org/content/desert-theme
-- Efectos de sonido 8-bit (sfx_coin.wav, sfx_damage.wav, sfx_switch.wav, sfx_click.wav, sfx_win.wav) — Generados por Sebastian Guerra con jsfxr (https://sfxr.me/) — Licencia: CC0 / Dominio Público.
+- Efectos de sonido 8-bit (sfx_coin.wav, sfx_damage.wav, sfx_switch.wav, sfx_click.wav, sfx_win.wav) — Generados por Sebastian Guerra Rivera con jsfxr (https://sfxr.me/) — Licencia: CC0 / Dominio Público.
 - Fuente pixel art "Press Start 2P" (shared/assets/font.ttf, licencia completa en shared/assets/OFL.txt) — Autor: CodeMan38 — Licencia: SIL Open Font License 1.1 — https://fonts.google.com/specimen/Press+Start+2P
 
 4. ASSETS Y CONTENIDO ASISTIDO CON IA GENERATIVA
 ------------------------------------------------
-[Obligatorio según Sección 3 de las Bases: registrar todo asset generado o asistido con IA]
+[Declaración conforme a la Sección 3 de las Bases]
 - Herramienta: Antigravity (asistente de programación)
-- Uso:
-  * Configuración inicial de Git, estructura del proyecto y parámetros base de Godot 4 (256x240).
-  * Esqueleto de shared/game_manager.gd (contrato de señales/estado global) y shared/main.tscn / main.gd.
-  * Assets base 16x16 con paleta de 16 colores ("Aurelia 16"): shared/assets/tileset.png, shared/assets/tileset.tres y sprites base en shared/assets/sprites/.
-  * Personaje protagonista ("Kami") diseñado por Diego Eduardo Avelino; recorte de 4 direcciones, limpieza de fondo, cuantización a paleta 8-bit e integración en shared/assets/sprites/ asistido con Antigravity.
-  * Fondo del Lobby (shared/assets/backgrounds/bg_lobby.png): adaptado a resolución estricta 256x240 px (respetando barra HUD de 16 px) y cuantizado a 12 colores (total del proyecto: 29 colores <= 64).
-  * Andamiaje de escenas y scripts base de UI (sebastian/) y de las 3 pantallas/objetos (diego/, luis/, angel/) para su personalización por el equipo.
-- [Agregar aquí cualquier otro asset o código asistido con IA durante el desarrollo]
+- Alcance y partes asistidas:
+  * Configuración del repositorio Git, estructura por carpetas y parámetros técnicos 8-bit en project.godot (resolución interna 256x240 px, viewport integer scaling y tema retro global).
+  * Sistema global GameManager (shared/game_manager.gd) y escena orquestadora (shared/main.tscn, shared/main.gd).
+  * Paleta oficial de 29 colores exactos (<= 64 colores, shared/assets/palette.txt), tileset 16x16 (shared/assets/tileset.png, tileset.tres) y sprites 16x16 en shared/assets/sprites/.
+  * Limpieza de fondo, recorte direccional y cuantización a 8 bits del personaje protagonista "Kami" y de los fondos de escenarios (shared/assets/backgrounds/bg_lobby.png, luis/bg_screen_2.png, angel/bg_screen_3.png).
+  * Apoyo en integración de colisiones, lógica de objetos/acertijos, diseño de mapas TileMapLayer y documentación en README.md y CREDITS.txt.
