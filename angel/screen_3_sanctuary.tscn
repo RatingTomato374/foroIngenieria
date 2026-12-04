@@ -1,11 +1,13 @@
 [gd_scene format=4 uid="uid://cjd6e20saq6fu"]
 
 [ext_resource type="Script" uid="uid://b5esx4qjuq0ft" path="res://angel/screen_3_sanctuary.gd" id="1_sanctuary"]
-[ext_resource type="Texture2D" uid="uid://bsat1k6qeevoq" path="res://angel/fondo_escena_3.jpg" id="2_pirse"]
+[ext_resource type="Texture2D" path="res://angel/bg_screen_3.png" id="2_pirse"]
 [ext_resource type="TileSet" uid="uid://500b617v2j4u" path="res://shared/assets/tileset.tres" id="2_tileset"]
 [ext_resource type="PackedScene" path="res://angel/switch.tscn" id="3_switch"]
 [ext_resource type="PackedScene" path="res://angel/spikes.tscn" id="4_spikes"]
 [ext_resource type="PackedScene" path="res://angel/heart_relic.tscn" id="5_relic"]
+[ext_resource type="PackedScene" path="res://angel/patrol_enemy.tscn" id="6_enemy"]
+[ext_resource type="PackedScene" path="res://angel/collectible.tscn" id="7_coin"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_barrier"]
 size = Vector2(64, 12)
@@ -14,8 +16,7 @@ size = Vector2(64, 12)
 script = ExtResource("1_sanctuary")
 
 [node name="fondo" type="Sprite2D" parent="." unique_id=245449160]
-position = Vector2(126.50001, 120.50001)
-scale = Vector2(0.2125, 0.2622768)
+position = Vector2(128, 120)
 texture = ExtResource("2_pirse")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=938545582]
@@ -112,3 +113,14 @@ position = Vector2(167, 140)
 
 [node name="Spikes2" parent="Spikes3" unique_id=1643079485 instance=ExtResource("4_spikes")]
 position = Vector2(-160, -111)
+
+[node name="PatrolEnemy" parent="." instance=ExtResource("6_enemy")]
+position = Vector2(104, 88)
+move_offset = Vector2(48, 0)
+speed = 34.0
+
+[node name="Coin1" parent="." instance=ExtResource("7_coin")]
+position = Vector2(40, 168)
+
+[node name="Coin2" parent="." instance=ExtResource("7_coin")]
+position = Vector2(200, 200)

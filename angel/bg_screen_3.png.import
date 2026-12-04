@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bsat1k6qeevoq"
-path="res://.godot/imported/fondo_escena_3.jpg-4c71978fc0a595cb0efd7caef8a13029.ctex"
+uid="uid://cnveaga5t7m2r"
+path="res://.godot/imported/bg_screen_3.png-ebff3cc1ef44d77193c08acd968a1ca8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://angel/fondo_escena_3.jpg"
-dest_files=["res://.godot/imported/fondo_escena_3.jpg-4c71978fc0a595cb0efd7caef8a13029.ctex"]
+source_file="res://angel/bg_screen_3.png"
+dest_files=["res://.godot/imported/bg_screen_3.png-ebff3cc1ef44d77193c08acd968a1ca8.ctex"]
 
 [params]
 

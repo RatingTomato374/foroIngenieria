@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://dfuvx0js2q52x"]
-
-[ext_resource type="TileSet" uid="uid://cva6uq7567ubq" path="res://shared/assets/tileset.tres" id="1_153m2"]
-
-[node name="EspacioAlterno" type="TileMapLayer" unique_id=1083364509]
-tile_set = ExtResource("1_153m2")

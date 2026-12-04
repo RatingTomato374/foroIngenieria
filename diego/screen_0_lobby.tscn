@@ -1,40 +1,80 @@
-[gd_scene format=3 uid="uid://dlg24vtqg62vi"]
+[gd_scene load_steps=11 format=3]
 
-[ext_resource type="Script" uid="uid://dd6artuxlmwd3" path="res://diego/screen_0_lobby.gd" id="1_lobby"]
-[ext_resource type="TileSet" uid="uid://500b617v2j4u" path="res://shared/assets/tileset.tres" id="2_tileset"]
-[ext_resource type="Texture2D" uid="uid://c2453tmlfbucf" path="res://diego/espacio_alterno.jpeg" id="3_u7w1e"]
+[ext_resource type="Script" path="res://diego/screen_0_lobby.gd" id="1_lobby"]
+[ext_resource type="Texture2D" path="res://shared/assets/backgrounds/bg_lobby.png" id="2_bg"]
+[ext_resource type="PackedScene" path="res://angel/collectible.tscn" id="3_coin"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
-size = Vector2(24, 16)
+size = Vector2(22, 16)
 
-[sub_resource type="GDScript" id="GDScript_u7w1e"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_left_trees"]
+size = Vector2(56, 224)
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ty0te"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_right_trees"]
+size = Vector2(56, 224)
 
-[node name="Screen0Lobby" type="Node2D" unique_id=1435357190]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_temple_left"]
+size = Vector2(68, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_temple_right"]
+size = Vector2(64, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_temple_top"]
+size = Vector2(256, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom_bound"]
+size = Vector2(256, 12)
+
+[node name="Screen0Lobby" type="Node2D"]
 script = ExtResource("1_lobby")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=575480717]
-tile_set = ExtResource("2_tileset")
+[node name="BgLobby" type="Sprite2D" parent="."]
+position = Vector2(128, 120)
+texture = ExtResource("2_bg")
 
-[node name="SpawnPoint" type="Marker2D" parent="." unique_id=334418280]
-position = Vector2(128, 208)
+[node name="Bounds" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
 
-[node name="ExitArea" type="Area2D" parent="." unique_id=1948613470]
-position = Vector2(128, 24)
+[node name="LeftTrees" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(28, 128)
+shape = SubResource("RectangleShape2D_left_trees")
+
+[node name="RightTrees" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(228, 128)
+shape = SubResource("RectangleShape2D_right_trees")
+
+[node name="TempleLeft" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(90, 52)
+shape = SubResource("RectangleShape2D_temple_left")
+
+[node name="TempleRight" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(180, 52)
+shape = SubResource("RectangleShape2D_temple_right")
+
+[node name="TempleTop" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(128, 36)
+shape = SubResource("RectangleShape2D_temple_top")
+
+[node name="BottomBound" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(128, 242)
+shape = SubResource("RectangleShape2D_bottom_bound")
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(116, 218)
+
+[node name="ExitArea" type="Area2D" parent="."]
+position = Vector2(136, 62)
 collision_layer = 4
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea" unique_id=1788919229]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea"]
 shape = SubResource("RectangleShape2D_exit")
 
-[node name="Objects" type="Node2D" parent="." unique_id=1527794907]
+[node name="Objects" type="Node2D" parent="."]
 
-[node name="EspacioAlterno" type="Sprite2D" parent="." unique_id=1499129186]
-position = Vector2(129, 120)
-scale = Vector2(0.23880598, 0.27303758)
-texture = ExtResource("3_u7w1e")
-script = SubResource("GDScript_u7w1e")
+[node name="Coin1" parent="Objects" instance=ExtResource("3_coin")]
+position = Vector2(142, 160)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="EspacioAlterno" unique_id=344665911]
-physics_material_override = SubResource("PhysicsMaterial_ty0te")
+[node name="Coin2" parent="Objects" instance=ExtResource("3_coin")]
+position = Vector2(136, 108)

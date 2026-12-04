@@ -19,4 +19,5 @@ func _on_body_entered(body: Node2D) -> void:
 
 	_is_pressed = true
 	sprite.texture = TEXTURE_ON
+	GameManager.play_sfx("switch")
 	activated.emit()
