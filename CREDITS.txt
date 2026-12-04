@@ -1,30 +1,43 @@
-CREDITS — Concurso Nacional de Retro Game 8 Bits (6.º Foro Nacional de Ingenierías UVM 2026)
-===========================================================================================
+CRÉDITOS — El Corazón de Aurelia
+Concurso Nacional de Retro Game 8 Bits (6.º Foro Nacional de Ingenierías UVM 2026)
+===================================================================================
 
-1. EQUIPO DE DESARROLLO
------------------------
-- Angel Francisco Juarez Sandoval
-- Diego Eduardo Avelino
-- Luis Angel Arvizu
-- Sebastian Guerra Rivera
+1. EQUIPO DE DESARROLLO Y CONTRIBUCIONES
+-----------------------------------------
+- Sebastian Guerra Rivera: integración general (shared/), HUD y menús, audio, paleta y tileset, Camino Secreto B, curación con monedas, persistencia de monedas, coordinación del repositorio y documentación.
+- Diego Eduardo Avelino: personaje Kami (animaciones y personaje.tres), Lobby (fondo, colisiones y transición) y Camino Secreto A.
+- Luis Angel Arvizu: Laberinto Central, límites y colisiones de mapa, Puente Roto, Guardián, acertijos y ajustes de dificultad.
+- Angel Francisco Juarez Sandoval: trampas, interruptores, monedas, tablones, enemigo patrullero, Santuario del Corazón, fondos, transiciones y pantalla de carga.
+(El historial de Git del repositorio respalda las contribuciones de cada integrante.)
 
-2. MOTOR Y LIBRERÍAS
---------------------
-- Godot Engine 4.7 — Licencia MIT (https://godotengine.org/license)
+2. MOTOR Y SOFTWARE
+-------------------
+Godot Engine contributors. (s. f.). Godot Engine (Versión 4.7) [Software]. Licencia MIT. https://godotengine.org/license
 
-3. ASSETS DE TERCEROS (ARTE, AUDIO, FUENTES)
---------------------------------------------
-- Música de fondo ("Desert theme" / archivo original caravan.ogg.ogg, integrado como shared/assets/audio/bgm_temple.ogg) — Autor: yd — Licencia: CC0 (Public Domain) — https://opengameart.org/content/desert-theme
-- Efectos de sonido 8-bit (sfx_coin.wav, sfx_damage.wav, sfx_switch.wav, sfx_click.wav, sfx_win.wav) — Generados por Sebastian Guerra Rivera con jsfxr (https://sfxr.me/) — Licencia: CC0 / Dominio Público.
-- Fuente pixel art "Press Start 2P" (shared/assets/font.ttf, licencia completa en shared/assets/OFL.txt) — Autor: CodeMan38 — Licencia: SIL Open Font License 1.1 — https://fonts.google.com/specimen/Press+Start+2P
+3. RECURSOS DE TERCEROS (AUDIO Y FUENTES)
+-----------------------------------------
+yd. (s. f.). Desert theme [Música]. OpenGameArt.org. Licencia CC0 (dominio público). https://opengameart.org/content/desert-theme
+(Integrada como shared/assets/audio/bgm_temple.ogg).
 
-4. ASSETS Y CONTENIDO ASISTIDO CON IA GENERATIVA
+Fredricksz, E. (s. f.). jsfxr: 8-bit sound effect generator [Software]. https://sfxr.me/
+(Efectos sfx_coin.wav, sfx_damage.wav, sfx_switch.wav, sfx_click.wav y sfx_win.wav creados por Sebastian Guerra Rivera con esta herramienta. Licencia de los efectos resultantes: CC0 / dominio público).
+
+CodeMan38. (s. f.). Press Start 2P [Fuente tipográfica]. Google Fonts. Licencia SIL Open Font License 1.1 (texto completo en shared/assets/OFL.txt). https://fonts.google.com/specimen/Press+Start+2P
+
+4. USO DE IA GENERATIVA (Sección 3 de las Bases)
 ------------------------------------------------
-[Declaración conforme a la Sección 3 de las Bases]
-- Herramienta: Antigravity (asistente de programación)
-- Alcance y partes asistidas:
-  * Configuración del repositorio Git, estructura por carpetas y parámetros técnicos 8-bit en project.godot (resolución interna 256x240 px, viewport integer scaling y tema retro global).
-  * Sistema global GameManager (shared/game_manager.gd) y escena orquestadora (shared/main.tscn, shared/main.gd).
-  * Paleta oficial de 29 colores exactos (<= 64 colores, shared/assets/palette.txt), tileset 16x16 (shared/assets/tileset.png, tileset.tres) y sprites 16x16 en shared/assets/sprites/.
-  * Limpieza de fondo, recorte direccional y cuantización a 8 bits del personaje protagonista "Kami" y de los fondos de escenarios (shared/assets/backgrounds/bg_lobby.png, luis/bg_screen_2.png, angel/bg_screen_3.png).
-  * Apoyo en integración de colisiones, lógica de objetos/acertijos, diseño de mapas TileMapLayer y documentación en README.md y CREDITS.txt.
+Google DeepMind. (s. f.). Antigravity [Software de asistencia de programación con IA generativa]. https://antigravity.google/
+
+Utilizada por Sebastian Guerra Rivera como apoyo, bajo su dirección y revisión. Partes asistidas:
+  * Configuración inicial del repositorio Git y de project.godot (resolución 256x240 px, escalado entero y tema retro).
+  * Borradores de shared/game_manager.gd y shared/main.gd, y esqueletos de escenas.
+  * Generación del tileset 16x16 y sprites base 16x16 (shared/assets/).
+  * Cuantización a la paleta del proyecto de los fondos (shared/assets/backgrounds/bg_lobby.png, luis/bg_screen_2.png, angel/bg_screen_3.png, angel/Gode2_Fondo.png) y del personaje Kami.
+  * Revisión y corrección de errores de integración (conflictos de merge, referencias de recursos, menú de pausa).
+  * Borradores de README.md y CREDITS.txt.
+
+Trabajo humano del equipo: concepto e historia, diseño y animación de Kami, diseño y lógica de los mapas de cada pantalla, programación y ajuste de mecánicas en las carpetas de cada integrante, acertijos, transiciones, efectos de sonido en jsfxr, pruebas de jugabilidad, correcciones, integración final y video de presentación. Todo el contenido asistido por IA fue revisado y modificado por el equipo.
+
+5. REFERENCIA DE LAS BASES
+--------------------------
+Universidad del Valle de México. (2026). Bases del Concurso Nacional de Retro Game 8 Bits: 6.º Foro Nacional de Ingenierías UVM 2026 [Documento de convocatoria].
