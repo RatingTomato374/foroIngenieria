@@ -1,11 +1,8 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene format=3 uid="uid://cxtggltd5gg2n"]
 
-[ext_resource type="Script" path="res://diego/screen_0_lobby.gd" id="1_lobby"]
-[ext_resource type="Texture2D" path="res://shared/assets/backgrounds/bg_lobby.png" id="2_bg"]
+[ext_resource type="Script" uid="uid://dd6artuxlmwd3" path="res://diego/screen_0_lobby.gd" id="1_lobby"]
+[ext_resource type="Texture2D" uid="uid://w1tirhnuotbg" path="res://shared/assets/backgrounds/bg_lobby.png" id="2_bg"]
 [ext_resource type="PackedScene" path="res://angel/collectible.tscn" id="3_coin"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
-size = Vector2(22, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_left_trees"]
 size = Vector2(56, 224)
@@ -25,56 +22,124 @@ size = Vector2(256, 40)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom_bound"]
 size = Vector2(256, 12)
 
-[node name="Screen0Lobby" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3nda5"]
+size = Vector2(61, 51)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tbcmv"]
+size = Vector2(30.5, 55)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(22, 16)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_u7w1e"]
+load_path = "res://.godot/imported/fondo_negro.png-ace1359063e35e6b65290f39a9c0d003.ctex"
+
+[sub_resource type="Animation" id="Animation_nyyog"]
+resource_name = "Fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_j2pcb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xl00b"]
+_data = {
+&"Fade_out": SubResource("Animation_nyyog"),
+&"RESET": SubResource("Animation_j2pcb")
+}
+
+[node name="Screen0Lobby" type="Node2D" unique_id=1751343361]
 script = ExtResource("1_lobby")
 
-[node name="BgLobby" type="Sprite2D" parent="."]
+[node name="BgLobby" type="Sprite2D" parent="." unique_id=1310189133]
 position = Vector2(128, 120)
 texture = ExtResource("2_bg")
 
-[node name="Bounds" type="StaticBody2D" parent="."]
-collision_layer = 1
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=1612360388]
 collision_mask = 0
 
-[node name="LeftTrees" type="CollisionShape2D" parent="Bounds"]
+[node name="LeftTrees" type="CollisionShape2D" parent="Bounds" unique_id=1161542541]
 position = Vector2(28, 128)
 shape = SubResource("RectangleShape2D_left_trees")
 
-[node name="RightTrees" type="CollisionShape2D" parent="Bounds"]
+[node name="RightTrees" type="CollisionShape2D" parent="Bounds" unique_id=69157380]
 position = Vector2(228, 128)
 shape = SubResource("RectangleShape2D_right_trees")
 
-[node name="TempleLeft" type="CollisionShape2D" parent="Bounds"]
+[node name="RightTrees2" type="CollisionShape2D" parent="Bounds" unique_id=1089354817]
+position = Vector2(228, 128)
+shape = SubResource("RectangleShape2D_right_trees")
+
+[node name="TempleLeft" type="CollisionShape2D" parent="Bounds" unique_id=33780127]
 position = Vector2(90, 52)
 shape = SubResource("RectangleShape2D_temple_left")
 
-[node name="TempleRight" type="CollisionShape2D" parent="Bounds"]
+[node name="TempleRight" type="CollisionShape2D" parent="Bounds" unique_id=1512635311]
 position = Vector2(180, 52)
 shape = SubResource("RectangleShape2D_temple_right")
 
-[node name="TempleTop" type="CollisionShape2D" parent="Bounds"]
+[node name="TempleTop" type="CollisionShape2D" parent="Bounds" unique_id=361209409]
 position = Vector2(128, 36)
 shape = SubResource("RectangleShape2D_temple_top")
 
-[node name="BottomBound" type="CollisionShape2D" parent="Bounds"]
+[node name="BottomBound" type="CollisionShape2D" parent="Bounds" unique_id=1173044210]
 position = Vector2(128, 242)
 shape = SubResource("RectangleShape2D_bottom_bound")
 
-[node name="SpawnPoint" type="Marker2D" parent="."]
+[node name="Center Trees" type="CollisionShape2D" parent="Bounds" unique_id=406508110]
+position = Vector2(85.5, 158.5)
+shape = SubResource("RectangleShape2D_3nda5")
+
+[node name="Left down trees" type="CollisionShape2D" parent="Bounds" unique_id=72650990]
+position = Vector2(184.75, 208.5)
+shape = SubResource("RectangleShape2D_tbcmv")
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1583278836]
 position = Vector2(116, 218)
 
-[node name="ExitArea" type="Area2D" parent="."]
+[node name="ExitArea" type="Area2D" parent="." unique_id=110565760]
 position = Vector2(136, 62)
 collision_layer = 4
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea" unique_id=1706596949]
 shape = SubResource("RectangleShape2D_exit")
 
-[node name="Objects" type="Node2D" parent="."]
+[node name="Objects" type="Node2D" parent="." unique_id=1418950642]
 
-[node name="Coin1" parent="Objects" instance=ExtResource("3_coin")]
+[node name="Coin1" parent="Objects" unique_id=1248299792 instance=ExtResource("3_coin")]
 position = Vector2(142, 160)
 
-[node name="Coin2" parent="Objects" instance=ExtResource("3_coin")]
+[node name="Coin2" parent="Objects" unique_id=390252085 instance=ExtResource("3_coin")]
 position = Vector2(136, 108)
+
+[node name="Transcision" type="Sprite2D" parent="." unique_id=802970305]
+position = Vector2(128, 123.5)
+scale = Vector2(1, 1.0291667)
+texture = SubResource("CompressedTexture2D_u7w1e")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Transcision" unique_id=1619811619]
+libraries/ = SubResource("AnimationLibrary_xl00b")
+autoplay = &"Fade_out"
