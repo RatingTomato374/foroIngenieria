@@ -159,10 +159,10 @@ speed = 34.0
 position = Vector2(40, 168)
 
 [node name="Coin2" parent="." unique_id=155158792 instance=ExtResource("7_coin")]
-position = Vector2(200, 200)
+position = Vector2(184, 198)
 
 [node name="Transcision" type="Sprite2D" parent="." unique_id=552285453]
-position = Vector2(127.999985, 129.5)
+position = Vector2(129, 132)
 scale = Vector2(1.1171874, 1.0791667)
 texture = ExtResource("fade_tex")
 
