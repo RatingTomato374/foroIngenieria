@@ -2,9 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dsnawlvyyoygi" path="res://sebastian/title_screen.gd" id="1_title"]
 [ext_resource type="Texture2D" uid="uid://c7cx75bq17dbh" path="res://shared/assets/sprites/heart_relic.png" id="2_heart"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_j65hj"]
-load_path = "res://.godot/imported/fondo_negro.png-ace1359063e35e6b65290f39a9c0d003.ctex"
+[ext_resource type="Texture2D" uid="uid://bs3j5imdgwxyd" path="res://angel/fondo_negro.png" id="fade_tex"]
 
 [sub_resource type="Animation" id="Animation_nyyog"]
 resource_name = "Fade_out"
@@ -143,7 +141,7 @@ horizontal_alignment = 1
 
 [node name="Transcision" type="Sprite2D" parent="." unique_id=777818385]
 position = Vector2(128, 120)
-texture = SubResource("CompressedTexture2D_j65hj")
+texture = ExtResource("fade_tex")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Transcision" unique_id=1427893513]
 libraries/ = SubResource("AnimationLibrary_erexr")

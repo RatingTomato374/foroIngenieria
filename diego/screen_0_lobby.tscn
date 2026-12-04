@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dd6artuxlmwd3" path="res://diego/screen_0_lobby.gd" id="1_lobby"]
 [ext_resource type="Texture2D" uid="uid://w1tirhnuotbg" path="res://shared/assets/backgrounds/bg_lobby.png" id="2_bg"]
 [ext_resource type="PackedScene" path="res://angel/collectible.tscn" id="3_coin"]
+[ext_resource type="Texture2D" uid="uid://bs3j5imdgwxyd" path="res://angel/fondo_negro.png" id="4_fade"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_left_trees"]
 size = Vector2(56, 142.5)
@@ -39,6 +40,42 @@ size = Vector2(29, 56)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
 size = Vector2(22, 16)
+
+[sub_resource type="Animation" id="Animation_nyyog"]
+resource_name = "Fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_j2pcb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xl00b"]
+_data = {
+&"Fade_out": SubResource("Animation_nyyog"),
+&"RESET": SubResource("Animation_j2pcb")
+}
 
 [node name="Screen0Lobby" type="Node2D" unique_id=851337317]
 script = ExtResource("1_lobby")
@@ -117,7 +154,7 @@ position = Vector2(136, 108)
 [node name="Transcision" type="Sprite2D" parent="." unique_id=802970305]
 position = Vector2(128, 123.5)
 scale = Vector2(1, 1.0291667)
-texture = SubResource("CompressedTexture2D_u7w1e")
+texture = ExtResource("4_fade")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Transcision" unique_id=1619811619]
 libraries/ = SubResource("AnimationLibrary_xl00b")

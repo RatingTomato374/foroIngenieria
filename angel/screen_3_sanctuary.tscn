@@ -8,12 +8,10 @@
 [ext_resource type="PackedScene" path="res://angel/heart_relic.tscn" id="5_relic"]
 [ext_resource type="PackedScene" path="res://angel/patrol_enemy.tscn" id="6_enemy"]
 [ext_resource type="PackedScene" path="res://angel/collectible.tscn" id="7_coin"]
+[ext_resource type="Texture2D" uid="uid://bs3j5imdgwxyd" path="res://angel/fondo_negro.png" id="fade_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_barrier"]
 size = Vector2(64, 12)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yvhjr"]
-load_path = "res://.godot/imported/fondo_negro.png-ace1359063e35e6b65290f39a9c0d003.ctex"
 
 [sub_resource type="Animation" id="Animation_nyyog"]
 resource_name = "Fade_out"
@@ -166,7 +164,7 @@ position = Vector2(200, 200)
 [node name="Transcision" type="Sprite2D" parent="." unique_id=552285453]
 position = Vector2(127.999985, 129.5)
 scale = Vector2(1.1171874, 1.0791667)
-texture = SubResource("CompressedTexture2D_yvhjr")
+texture = ExtResource("fade_tex")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Transcision" unique_id=1890097882]
 libraries/ = SubResource("AnimationLibrary_68md1")
