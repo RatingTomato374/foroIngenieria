@@ -2,7 +2,7 @@ extends Node
 
 ## Autoload global del proyecto ("El Corazón de Aurelia").
 ## Soporta 6 pantallas:
-##   0  = Lobby (Entrada Sellada)
+##   0  = Lobby (Entrada del Templo)
 ##   1  = Laberinto Central
 ##   11 = Camino Secreto A
 ##   12 = Camino Secreto B
@@ -23,12 +23,15 @@ signal game_over()
 const MAX_HP: int = 3
 const INITIAL_TIME: float = 180.0
 const PLANKS_REQUIRED: int = 3
+const HEAL_COST: int = 3
 
 var hp: int = MAX_HP
 var coins: int = 0
 var planks: int = 0
 var collected_planks: Dictionary = {}
+var collected_coins: Dictionary = {}
 var bridge_repaired: bool = false
+var guardian_solved: bool = false
 var time_left: float = INITIAL_TIME
 var current_screen: int = 0
 var next_spawn_name: String = "SpawnPoint"
@@ -52,13 +55,23 @@ func _process(delta: float) -> void:
 		game_over.emit()
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_running or get_tree().paused:
+		return
+	if event.is_action_pressed("action_b"):
+		try_heal_with_coins()
+		get_viewport().set_input_as_handled()
+
+
 func reset_game() -> void:
 	get_tree().paused = false
 	hp = MAX_HP
 	coins = 0
 	planks = 0
 	collected_planks.clear()
+	collected_coins.clear()
 	bridge_repaired = false
+	guardian_solved = false
 	time_left = INITIAL_TIME
 	current_screen = 0
 	next_spawn_name = "SpawnPoint"
@@ -83,6 +96,29 @@ func damage_player(amount: int = 1) -> void:
 	if hp <= 0:
 		is_running = false
 		game_over.emit()
+	elif coins >= HEAL_COST:
+		show_message("X/Shift: +1 corazon (%d monedas)" % HEAL_COST)
+
+
+func try_heal_with_coins() -> bool:
+	if not is_running:
+		return false
+	if hp >= MAX_HP:
+		show_message("Corazones llenos (%d/%d)!" % [hp, MAX_HP])
+		play_sfx("click")
+		return false
+	if coins < HEAL_COST:
+		show_message("Faltan monedas para curar (%d/%d)" % [coins, HEAL_COST])
+		play_sfx("click")
+		return false
+
+	coins -= HEAL_COST
+	hp = mini(MAX_HP, hp + 1)
+	coins_changed.emit(coins)
+	hp_changed.emit(hp)
+	play_sfx("heal")
+	show_message("+1 Corazon! (-%d monedas)" % HEAL_COST)
+	return true
 
 
 func add_coin(amount: int = 1) -> void:
@@ -91,6 +127,18 @@ func add_coin(amount: int = 1) -> void:
 
 	coins += amount
 	coins_changed.emit(coins)
+
+
+func collect_coin(coin_id: String, amount: int = 1) -> void:
+	if not coin_id.is_empty():
+		if collected_coins.has(coin_id):
+			return
+		collected_coins[coin_id] = true
+	add_coin(amount)
+
+
+func has_collected_coin(coin_id: String) -> bool:
+	return not coin_id.is_empty() and collected_coins.has(coin_id)
 
 
 func add_plank(amount: int = 1, plank_id: String = "") -> void:

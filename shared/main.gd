@@ -19,6 +19,7 @@ const SFX_MAP: Dictionary = {
 	"switch": {"path": "res://shared/assets/audio/sfx_switch.wav", "pitch": 1.0},
 	"click": {"path": "res://shared/assets/audio/sfx_click.wav", "pitch": 1.0},
 	"door": {"path": "res://shared/assets/audio/sfx_win.wav", "pitch": 0.9},
+	"heal": {"path": "res://shared/assets/audio/sfx_win.wav", "pitch": 1.25},
 	"win": {"path": "res://shared/assets/audio/sfx_win.wav", "pitch": 1.1},
 	"gameover": {"path": "res://shared/assets/audio/sfx_damage.wav", "pitch": 0.6},
 }
@@ -33,6 +34,8 @@ const SFX_MAP: Dictionary = {
 
 var _current_screen_node: Node = null
 var _player_node: Node2D = null
+var _prev_coins: int = 0
+var _prev_hp: int = GameManager.MAX_HP
 
 
 func _ready() -> void:
@@ -109,13 +112,15 @@ func _on_game_over() -> void:
 
 
 func _on_coins_changed(new_coins: int) -> void:
-	if new_coins > 0:
+	if new_coins > _prev_coins:
 		_play_sfx_by_name("coin")
+	_prev_coins = new_coins
 
 
 func _on_hp_changed(new_hp: int) -> void:
-	if new_hp < GameManager.MAX_HP and new_hp > 0:
+	if new_hp < _prev_hp and new_hp > 0:
 		_play_sfx_by_name("damage")
+	_prev_hp = new_hp
 
 
 func _try_start_bgm() -> void:

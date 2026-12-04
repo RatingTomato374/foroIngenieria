@@ -18,7 +18,13 @@ func _ready() -> void:
 	dialog_box.riddle_solved.connect(_on_riddle_solved)
 	exit_area.body_entered.connect(_on_exit_area_body_entered)
 	back_area.body_entered.connect(_on_back_area_body_entered)
-	if not GameManager.bridge_repaired:
+
+	if GameManager.guardian_solved:
+		guardian.mark_solved()
+		chest.texture = CHEST_OPEN_TEXTURE
+		if is_instance_valid(exit_blocker):
+			exit_blocker.queue_free()
+	elif not GameManager.bridge_repaired:
 		if GameManager.planks >= GameManager.PLANKS_REQUIRED:
 			GameManager.show_message("Pulsa Z o Espacio frente al puente!")
 		else:
@@ -30,6 +36,9 @@ func _on_guardian_interacted() -> void:
 
 
 func _on_riddle_solved() -> void:
+	if GameManager.guardian_solved:
+		return
+	GameManager.guardian_solved = true
 	guardian.mark_solved()
 	chest.texture = CHEST_OPEN_TEXTURE
 	GameManager.add_coin(5)
