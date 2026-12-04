@@ -40,6 +40,5 @@ func _on_restart_pressed() -> void:
 	get_tree().paused = false
 	GameManager.reset_game()
 
-
 func _on_quit_pressed() -> void:
 	get_tree().quit()

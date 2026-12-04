@@ -4,7 +4,7 @@
 [ext_resource type="TileSet" uid="uid://cva6uq7567ubq" path="res://shared/assets/tileset.tres" id="2_tileset"]
 [ext_resource type="PackedScene" path="res://luis/guardian_npc.tscn" id="3_guardian"]
 [ext_resource type="Texture2D" uid="uid://cj02qal136o3t" path="res://shared/assets/sprites/chest_closed.png" id="4_chest"]
-[ext_resource type="PackedScene" path="res://luis/dialog_box.tscn" id="5_dialog"]
+[ext_resource type="PackedScene" uid="uid://baf4uqt2enhal" path="res://luis/dialog_box.tscn" id="5_dialog"]
 [ext_resource type="Texture2D" uid="uid://brfvu5qa507i4" path="res://luis/faa190e1-5385-415d-82b6-b8d36a882a48.webp" id="6_jovjo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_blocker"]
@@ -54,3 +54,4 @@ position = Vector2(3, -14)
 shape = SubResource("RectangleShape2D_exit")
 
 [node name="DialogBox" parent="." unique_id=179458774 instance=ExtResource("5_dialog")]
+visible = true
