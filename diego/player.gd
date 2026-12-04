@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var speed: float = 200.0
+@export var speed: float = 100.0
 @export var invincibility_duration: float = 1.0
 @export var anim: AnimatedSprite2D
 
