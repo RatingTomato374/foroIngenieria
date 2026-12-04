@@ -113,3 +113,12 @@ position = Vector2(142, 160)
 
 [node name="Coin2" parent="Objects" unique_id=1246575083 instance=ExtResource("3_coin")]
 position = Vector2(136, 108)
+
+[node name="Transcision" type="Sprite2D" parent="." unique_id=802970305]
+position = Vector2(128, 123.5)
+scale = Vector2(1, 1.0291667)
+texture = SubResource("CompressedTexture2D_u7w1e")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Transcision" unique_id=1619811619]
+libraries/ = SubResource("AnimationLibrary_xl00b")
+autoplay = &"Fade_out"
