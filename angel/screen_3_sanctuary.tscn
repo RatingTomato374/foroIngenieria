@@ -12,6 +12,45 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_barrier"]
 size = Vector2(64, 12)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yvhjr"]
+load_path = "res://.godot/imported/fondo_negro.png-ace1359063e35e6b65290f39a9c0d003.ctex"
+
+[sub_resource type="Animation" id="Animation_nyyog"]
+resource_name = "Fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_j2pcb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_68md1"]
+_data = {
+&"Fade_out": SubResource("Animation_nyyog"),
+&"RESET": SubResource("Animation_j2pcb")
+}
+
 [node name="Screen3Sanctuary" type="Node2D" unique_id=987559921]
 script = ExtResource("1_sanctuary")
 
@@ -20,7 +59,7 @@ position = Vector2(128, 120)
 texture = ExtResource("2_pirse")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=938545582]
-position = Vector2(1, 1)
+position = Vector2(0, 3)
 tile_map_data = PackedByteArray("AAAFAAEAAAAAAAEAAAAFAAIAAAAAAAEAAAAFAAMAAAAAAAEAAAAFAAQAAAAAAAEAAAAFAAUAAAAAAAEAAAAFAAYAAAAAAAEAAAAKAAEAAAAAAAEAAAAKAAIAAAAAAAEAAAAKAAMAAAAAAAEAAAAKAAQAAAAAAAEAAAAKAAUAAAAAAAEAAAAKAAYAAAAAAAEAAAAFAAAAAAAAAAEAAAAGAAAAAAAAAAEAAAAHAAAAAAAAAAEAAAAIAAAAAAAAAAEAAAAJAAAAAAAAAAEAAAAKAAAAAAAAAAEAAAAFAAkAAAAAAAEAAAAFAAoAAAAAAAEAAAAFAAsAAAAAAAEAAAAFAAwAAAAAAAEAAAAFAA0AAAAAAAEAAAAFAA4AAAAAAAEAAAAKAAkAAAAAAAEAAAAKAAoAAAAAAAEAAAAKAAsAAAAAAAEAAAAKAAwAAAAAAAEAAAAKAA0AAAAAAAEAAAAKAA4AAAAAAAEAAAAQAAAAAAAAAAEAAAAQAAEAAAAAAAEAAAAQAAIAAAAAAAEAAAAQAAMAAAAAAAEAAAAQAAQAAAAAAAEAAAAQAAUAAAAAAAEAAAAQAAYAAAAAAAEAAAAQAAcAAAAAAAEAAAAQAAgAAAAAAAEAAAAQAAkAAAAAAAEAAAAQAAoAAAAAAAEAAAAQAAsAAAAAAAEAAAAQAAwAAAAAAAEAAAAQAA0AAAAAAAEAAAAQAA4AAAAAAAEAAAAQAA8AAAAAAAEAAAD//w8AAAAAAAEAAAAAAA8AAAAAAAEAAAABAA8AAAAAAAEAAAACAA8AAAAAAAEAAAADAA8AAAAAAAEAAAAEAA8AAAAAAAEAAAAFAA8AAAAAAAEAAAAGAA8AAAAAAAEAAAAHAA8AAAAAAAEAAAAIAA8AAAAAAAEAAAAJAA8AAAAAAAEAAAAKAA8AAAAAAAEAAAALAA8AAAAAAAEAAAAMAA8AAAAAAAEAAAANAA8AAAAAAAEAAAAOAA8AAAAAAAEAAAAPAA8AAAAAAAEAAAD//wAAAAAAAAEAAAD//wEAAAAAAAEAAAD//wIAAAAAAAEAAAD//wMAAAAAAAEAAAD//wQAAAAAAAEAAAD//wUAAAAAAAEAAAD//wYAAAAAAAEAAAD//wcAAAAAAAEAAAD//wgAAAAAAAEAAAD//wkAAAAAAAEAAAD//woAAAAAAAEAAAD//wsAAAAAAAEAAAD//wwAAAAAAAEAAAD//w0AAAAAAAEAAAD//w4AAAAAAAEAAAAAAAsAAAACAAEAAAABAAsAAAACAAEAAAACAAsAAAACAAEAAAADAAsAAAACAAEAAAALAAYAAAACAAEAAAAMAAYAAAACAAEAAAAMAAcAAAACAAEAAAAMAAgAAAACAAEAAAAMAAkAAAACAAEAAAAMAAoAAAACAAEAAAAMAAsAAAACAAEAAAAMAAwAAAACAAEAAAAMAA0AAAACAAEAAAABAAIAAAACAAEAAAABAAMAAAACAAEAAAABAAQAAAACAAEAAAABAAUAAAACAAEAAAABAAYAAAACAAEAAAABAAcAAAACAAEAAAABAAgAAAACAAEAAAABAAkAAAACAAEAAAADAAIAAAACAAEAAAADAAMAAAACAAEAAAADAAQAAAACAAEAAAADAAUAAAACAAEAAAADAAYAAAACAAEAAAADAAcAAAACAAEAAAADAAgAAAACAAEAAAADAAkAAAACAAEAAAAEAAkAAAACAAEAAAAAAAAAAAAAAAEAAAABAAAAAAAAAAEAAAACAAAAAAAAAAEAAAADAAAAAAAAAAEAAAAEAAAAAAAAAAEAAAALAAAAAAAAAAEAAAAMAAAAAAAAAAEAAAANAAAAAAAAAAEAAAAOAAAAAAAAAAEAAAAPAAAAAAAAAAEAAAACAAIAAAACAAEAAAACAAMAAAABAAEAAAACAAQAAAABAAEAAAACAAUAAAABAAEAAAACAAYAAAABAAEAAAACAAcAAAABAAEAAAACAAgAAAABAAEAAAACAAkAAAABAAEAAAALAAEAAAABAAEAAAALAAIAAAABAAEAAAALAAMAAAABAAEAAAALAAQAAAABAAEAAAALAAUAAAABAAEAAAACAA4AAAABAAEAAAADAA4AAAABAAEAAAAEAA4AAAABAAEAAAAPAAsAAAABAAEAAAAPAAwAAAABAAEAAAAPAA0AAAABAAEAAAAPAA4AAAABAAEAAAA=")
 tile_set = ExtResource("2_tileset")
 
@@ -34,19 +73,61 @@ position = Vector2(9, 230)
 position = Vector2(246, 33)
 
 [node name="Spikes1" parent="." unique_id=1306213448 instance=ExtResource("4_spikes")]
-position = Vector2(88, 128)
+position = Vector2(96, 128)
 
 [node name="Spikes1" parent="Spikes1" unique_id=1808096822 instance=ExtResource("4_spikes")]
-position = Vector2(141, -94)
+position = Vector2(131, -93)
 
 [node name="Spikes1" parent="Spikes1/Spikes1" unique_id=612243388 instance=ExtResource("4_spikes")]
-position = Vector2(16, 17)
+position = Vector2(15, 16)
 
 [node name="Spikes2" parent="." unique_id=1315117000 instance=ExtResource("4_spikes")]
-position = Vector2(170, 131)
+position = Vector2(167, 140)
 
-[node name="Spikes5" parent="." unique_id=793972740 instance=ExtResource("4_spikes")]
-position = Vector2(9, 26)
+[node name="Spikes2" parent="Spikes2" unique_id=793972740 instance=ExtResource("4_spikes")]
+position = Vector2(-160, -111)
+
+[node name="Spikes3" parent="Spikes2" unique_id=865743897 instance=ExtResource("4_spikes")]
+position = Vector2(167, 140)
+
+[node name="Spikes2" parent="Spikes2/Spikes3" unique_id=742160318 instance=ExtResource("4_spikes")]
+position = Vector2(-263, -250)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2" unique_id=1111136107 instance=ExtResource("4_spikes")]
+position = Vector2(167, 140)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2" unique_id=472778211 instance=ExtResource("4_spikes")]
+position = Vector2(-228, 3)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2/Spikes2" unique_id=45665852 instance=ExtResource("4_spikes")]
+position = Vector2(167, 140)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2/Spikes2/Spikes2" unique_id=919040867 instance=ExtResource("4_spikes")]
+position = Vector2(-104, -140)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2" unique_id=734925333 instance=ExtResource("4_spikes")]
+position = Vector2(167, 140)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2" unique_id=82973157 instance=ExtResource("4_spikes")]
+position = Vector2(-22, -160)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2" unique_id=1225628400 instance=ExtResource("4_spikes")]
+position = Vector2(167, 140)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2" unique_id=2849090 instance=ExtResource("4_spikes")]
+position = Vector2(-168, -112)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2" unique_id=1910174650 instance=ExtResource("4_spikes")]
+position = Vector2(167, 140)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2" unique_id=1627786214 instance=ExtResource("4_spikes")]
+position = Vector2(-149, -184)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2" unique_id=590833289 instance=ExtResource("4_spikes")]
+position = Vector2(167, 140)
+
+[node name="Spikes2" parent="Spikes2/Spikes3/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2/Spikes2" unique_id=1854424351 instance=ExtResource("4_spikes")]
+position = Vector2(-220, -49)
 
 [node name="Barrier" type="StaticBody2D" parent="." unique_id=1280478266]
 position = Vector2(128, 72)
@@ -67,29 +148,26 @@ shape = SubResource("RectangleShape2D_barrier")
 position = Vector2(129, 30)
 
 [node name="Spikes3" parent="." unique_id=1378829746 instance=ExtResource("4_spikes")]
-position = Vector2(223, 153)
+position = Vector2(167, 140)
 
-[node name="Spikes7" parent="." unique_id=935547968 instance=ExtResource("4_spikes")]
-position = Vector2(241, 143)
+[node name="Spikes2" parent="Spikes3" unique_id=1643079485 instance=ExtResource("4_spikes")]
+position = Vector2(-160, -111)
 
-[node name="Spikes8" parent="." unique_id=340790587 instance=ExtResource("4_spikes")]
-position = Vector2(221, 129)
-
-[node name="Spikes9" parent="." unique_id=76748981 instance=ExtResource("4_spikes")]
-position = Vector2(242, 115)
-
-[node name="Spikes6" parent="." unique_id=1281897260 instance=ExtResource("4_spikes")]
-position = Vector2(436, 304)
-
-[node name="Spikes4" parent="." unique_id=1643079485 instance=ExtResource("4_spikes")]
-position = Vector2(73, 26)
-
-[node name="PatrolEnemy" parent="." unique_id=736896998 instance=ExtResource("6_enemy")]
+[node name="PatrolEnemy" parent="." unique_id=843288474 instance=ExtResource("6_enemy")]
 position = Vector2(104, 88)
 speed = 34.0
 
-[node name="Coin1" parent="." unique_id=199485883 instance=ExtResource("7_coin")]
+[node name="Coin1" parent="." unique_id=1660867365 instance=ExtResource("7_coin")]
 position = Vector2(40, 168)
 
-[node name="Coin2" parent="." unique_id=401668464 instance=ExtResource("7_coin")]
-position = Vector2(186, 186)
+[node name="Coin2" parent="." unique_id=155158792 instance=ExtResource("7_coin")]
+position = Vector2(200, 200)
+
+[node name="Transcision" type="Sprite2D" parent="." unique_id=552285453]
+position = Vector2(127.999985, 129.5)
+scale = Vector2(1.1171874, 1.0791667)
+texture = SubResource("CompressedTexture2D_yvhjr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Transcision" unique_id=1890097882]
+libraries/ = SubResource("AnimationLibrary_68md1")
+autoplay = &"Fade_out"

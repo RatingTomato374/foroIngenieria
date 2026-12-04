@@ -11,6 +11,14 @@ func _ready() -> void:
 	retry_button.pressed.connect(_on_retry_pressed)
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if not visible:
+		return
+	if event.is_action_pressed("action_a"):
+		get_viewport().set_input_as_handled()
+		_on_retry_pressed()
+
+
 func show_result(is_victory: bool) -> void:
 	visible = true
 	get_tree().paused = true

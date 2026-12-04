@@ -44,7 +44,7 @@ Aventura **2D Top-Down de 6 pantallas (`256 × 240 px`)** contra reloj (*arenas 
 | `move_right` | `D` / `→` | Moverse derecha |
 | `action_a` | `Espacio` / `Z` / `J` | Interactuar (reparar puente / hablar con Guardián) y confirmar |
 | `action_b` | `Shift` / `X` / `K` | Curar **+1 corazón** a cambio de **3 monedas** |
-| `pause` | `Esc` / `P` / `Enter` | Pausa / Continuar / Reiniciar / Salir |
+| `pause` | `Esc` / `P` | Pausa / Continuar / Reiniciar / Salir |
 
 ---
 
