@@ -4,7 +4,7 @@
 
 ## Historia
 
-Durante meses, una joven arqueólogo ha investigado la existencia de una antigua civilización conocida como **Aurelia**, la cual desapareció misteriosamente hace cientos de años. Según antiguas leyendas, en algún lugar del desierto se encuentra el **Templo de las Arenas Perdidas**, un santuario que resguarda una reliquia conocida como ***El Corazón de Aurelia***. Convencido de que finalmente ha encontrado su ubicación, el explorador emprende un viaje hacia el desierto hasta descubrir una enorme estructura enterrada bajo la arena.
+Durante meses, una joven arqueóloga ha investigado la existencia de una antigua civilización conocida como **Aurelia**, la cual desapareció misteriosamente hace cientos de años. Según antiguas leyendas, en algún lugar del desierto se encuentra el **Templo de las Arenas Perdidas**, un santuario que resguarda una reliquia conocida como ***El Corazón de Aurelia***. Convencido de que finalmente ha encontrado su ubicación, el explorador emprende un viaje hacia el desierto hasta descubrir una enorme estructura enterrada bajo la arena.
 
 Al ingresar al templo, comienza a explorar sus misteriosos pasillos y antiguas cámaras, hasta que accidentalmente activa un mecanismo que provoca el cierre de la entrada y bloquea su única salida. Ahora, atrapado en un lugar lleno de trampas, acertijos y caminos ocultos, deberá recorrer sus laberintos, recolectar objetos y superar los peligros que protegen el santuario. Su objetivo será encontrar ***El Corazón de Aurelia*** y descubrir los secretos de aquella civilización antes de quedar sepultado para siempre bajo las arenas del tiempo.
 
